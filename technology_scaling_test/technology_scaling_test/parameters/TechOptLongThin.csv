@@ -1,0 +1,528 @@
+Households,EV,1,Goods,72.19604126
+Households,EV,1,Services,0
+Households,EV,1,Internal Services,0
+Households,EV,1,Receipts,44036.11183
+Households,EV,1,Labour,44544.25712
+Households,EV,1,Goods:1,-15433.72022
+Households,EV,1,Services:1,-62411.21385
+Households,EV,1,Internal Services:1,0
+Households,EV,1,Receipts:1,-19229.49584
+Households,EV,1,Labour:1,0
+Households,EV,1,Space:1,0
+Industries,EV,0,Goods,0.525520018
+Industries,EV,0,Services,0.483240786
+Industries,EV,0,Internal Services,0
+Industries,EV,0,Receipts,0
+Industries,EV,0,Labour,0
+Industries,EV,0,Goods:1,-0.337506551
+Industries,EV,0,Services:1,-0.322919246
+Industries,EV,0,Internal Services:1,-0.107008299
+Industries,EV,0,Receipts:1,-0.216867914
+Industries,EV,0,Labour:1,-0.121341389
+Industries,EV,0,Space:1,-0.459116209
+Industries,Less Labour Less Space,21.64302804,Goods,0.594179861
+Industries,Less Labour Less Space,21.64302804,Services,0.415725553
+Industries,Less Labour Less Space,21.64302804,Internal Services,0
+Industries,Less Labour Less Space,21.64302804,Receipts,0
+Industries,Less Labour Less Space,21.64302804,Labour,0
+Industries,Less Labour Less Space,21.64302804,Goods:1,-0.340656829
+Industries,Less Labour Less Space,21.64302804,Services:1,-0.331939659
+Industries,Less Labour Less Space,21.64302804,Internal Services:1,-0.107268223
+Industries,Less Labour Less Space,21.64302804,Receipts:1,-0.218496524
+Industries,Less Labour Less Space,21.64302804,Labour:1,-0.044383602
+Industries,Less Labour Less Space,21.64302804,Space:1,-0.02427372
+Industries,Less Labour More Space,33.70901183,Goods,0.481002744
+Industries,Less Labour More Space,33.70901183,Services,0.527015924
+Industries,Less Labour More Space,33.70901183,Internal Services,0
+Industries,Less Labour More Space,33.70901183,Receipts,0
+Industries,Less Labour More Space,33.70901183,Labour,0
+Industries,Less Labour More Space,33.70901183,Goods:1,-0.335463992
+Industries,Less Labour More Space,33.70901183,Services:1,-0.317070642
+Industries,Less Labour More Space,33.70901183,Internal Services:1,-0.10683977
+Industries,Less Labour More Space,33.70901183,Receipts:1,-0.215811965
+Industries,Less Labour More Space,33.70901183,Labour:1,-0.053259023
+Industries,Less Labour More Space,33.70901183,Space:1,-0.741056886
+Industries,More Labour Less Space,55.89035119,Goods,0.594179861
+Industries,More Labour Less Space,55.89035119,Services,0.415725553
+Industries,More Labour Less Space,55.89035119,Internal Services,0
+Industries,More Labour Less Space,55.89035119,Receipts,0
+Industries,More Labour Less Space,55.89035119,Labour,0
+Industries,More Labour Less Space,55.89035119,Goods:1,-0.340656829
+Industries,More Labour Less Space,55.89035119,Services:1,-0.331939659
+Industries,More Labour Less Space,55.89035119,Internal Services:1,-0.107268223
+Industries,More Labour Less Space,55.89035119,Receipts:1,-0.218496524
+Industries,More Labour Less Space,55.89035119,Labour:1,-0.133150805
+Industries,More Labour Less Space,55.89035119,Space:1,-0.02427372
+Industries,More Labour More Space,85.87219939,Goods,0.481002744
+Industries,More Labour More Space,85.87219939,Services,0.527015924
+Industries,More Labour More Space,85.87219939,Internal Services,0
+Industries,More Labour More Space,85.87219939,Receipts,0
+Industries,More Labour More Space,85.87219939,Labour,0
+Industries,More Labour More Space,85.87219939,Goods:1,-0.335463992
+Industries,More Labour More Space,85.87219939,Services:1,-0.317070642
+Industries,More Labour More Space,85.87219939,Internal Services:1,-0.10683977
+Industries,More Labour More Space,85.87219939,Receipts:1,-0.215811965
+Industries,More Labour More Space,85.87219939,Labour:1,-0.15977707
+Industries,More Labour More Space,85.87219939,Space:1,-0.741056886
+Office Support,EV,0,Goods,0
+Office Support,EV,0,Services,0.312509031
+Office Support,EV,0,Internal Services,0.6875
+Office Support,EV,0,Receipts,0
+Office Support,EV,0,Labour,0
+Office Support,EV,0,Goods:1,-0.008382461
+Office Support,EV,0,Services:1,-0.098959951
+Office Support,EV,0,Internal Services:1,0
+Office Support,EV,0,Receipts:1,-0.14297807
+Office Support,EV,0,Labour:1,-1.007311401
+Office Support,EV,0,Space:1,-0.005231644
+Office Support,Less Labour Less Space,1.58039E+12,Goods,0
+Office Support,Less Labour Less Space,1.58039E+12,Services,0.312509031
+Office Support,Less Labour Less Space,1.58039E+12,Internal Services,0.6875
+Office Support,Less Labour Less Space,1.58039E+12,Receipts,0
+Office Support,Less Labour Less Space,1.58039E+12,Labour,0
+Office Support,Less Labour Less Space,1.58039E+12,Goods:1,-0.008382461
+Office Support,Less Labour Less Space,1.58039E+12,Services:1,-0.098959951
+Office Support,Less Labour Less Space,1.58039E+12,Internal Services:1,0
+Office Support,Less Labour Less Space,1.58039E+12,Receipts:1,-0.14297807
+Office Support,Less Labour Less Space,1.58039E+12,Labour:1,-0.335770464
+Office Support,Less Labour Less Space,1.58039E+12,Space:1,-0.001827682
+Office Support,Less Labour More Space,2.146E+13,Goods,0
+Office Support,Less Labour More Space,2.146E+13,Services,0.312509031
+Office Support,Less Labour More Space,2.146E+13,Internal Services,0.6875
+Office Support,Less Labour More Space,2.146E+13,Receipts,0
+Office Support,Less Labour More Space,2.146E+13,Labour,0
+Office Support,Less Labour More Space,2.146E+13,Goods:1,-0.008382461
+Office Support,Less Labour More Space,2.146E+13,Services:1,-0.098959951
+Office Support,Less Labour More Space,2.146E+13,Internal Services:1,0
+Office Support,Less Labour More Space,2.146E+13,Receipts:1,-0.14297807
+Office Support,Less Labour More Space,2.146E+13,Labour:1,-0.335770464
+Office Support,Less Labour More Space,2.146E+13,Space:1,-0.005483045
+Office Support,More Labour Less Space,3.69741E+23,Goods,0
+Office Support,More Labour Less Space,3.69741E+23,Services,0.312509031
+Office Support,More Labour Less Space,3.69741E+23,Internal Services,0.6875
+Office Support,More Labour Less Space,3.69741E+23,Receipts,0
+Office Support,More Labour Less Space,3.69741E+23,Labour,0
+Office Support,More Labour Less Space,3.69741E+23,Goods:1,-0.008382461
+Office Support,More Labour Less Space,3.69741E+23,Services:1,-0.098959951
+Office Support,More Labour Less Space,3.69741E+23,Internal Services:1,0
+Office Support,More Labour Less Space,3.69741E+23,Receipts:1,-0.14297807
+Office Support,More Labour Less Space,3.69741E+23,Labour:1,-1.007311401
+Office Support,More Labour Less Space,3.69741E+23,Space:1,-0.001827682
+Office Support,More Labour More Space,5.00628E+24,Goods,0
+Office Support,More Labour More Space,5.00628E+24,Services,0.312509031
+Office Support,More Labour More Space,5.00628E+24,Internal Services,0.6875
+Office Support,More Labour More Space,5.00628E+24,Receipts,0
+Office Support,More Labour More Space,5.00628E+24,Labour,0
+Office Support,More Labour More Space,5.00628E+24,Goods:1,-0.008382461
+Office Support,More Labour More Space,5.00628E+24,Services:1,-0.098959951
+Office Support,More Labour More Space,5.00628E+24,Internal Services:1,0
+Office Support,More Labour More Space,5.00628E+24,Receipts:1,-0.14297807
+Office Support,More Labour More Space,5.00628E+24,Labour:1,-1.007311401
+Office Support,More Labour More Space,5.00628E+24,Space:1,-0.005483045
+Retail,EV,0,Goods,4.85204E-05
+Retail,EV,0,Services,0.999977912
+Retail,EV,0,Internal Services,0
+Retail,EV,0,Receipts,0.001309278
+Retail,EV,0,Labour,0
+Retail,EV,0,Goods:1,-0.085890947
+Retail,EV,0,Services:1,-0.344968562
+Retail,EV,0,Internal Services:1,-0.008663062
+Retail,EV,0,Receipts:1,-0.261494018
+Retail,EV,0,Labour:1,-0.511099846
+Retail,EV,0,Space:1,-0.00668161
+Retail,Less Labour Less Space,13463.06672,Goods,5.30616E-05
+Retail,Less Labour Less Space,13463.06672,Services,0.999975845
+Retail,Less Labour Less Space,13463.06672,Internal Services,0
+Retail,Less Labour Less Space,13463.06672,Receipts,0.001431817
+Retail,Less Labour Less Space,13463.06672,Labour,0
+Retail,Less Labour Less Space,13463.06672,Goods:1,-0.093929725
+Retail,Less Labour Less Space,13463.06672,Services:1,-0.377255151
+Retail,Less Labour Less Space,13463.06672,Internal Services:1,-0.009473863
+Retail,Less Labour Less Space,13463.06672,Receipts:1,-0.273532853
+Retail,Less Labour Less Space,13463.06672,Labour:1,-0.145904434
+Retail,Less Labour Less Space,13463.06672,Space:1,-0.002544333
+Retail,Less Labour More Space,227135.6673,Goods,4.82378E-05
+Retail,Less Labour More Space,227135.6673,Services,0.999978041
+Retail,Less Labour More Space,227135.6673,Internal Services,0
+Retail,Less Labour More Space,227135.6673,Receipts,0.001301652
+Retail,Less Labour More Space,227135.6673,Labour,0
+Retail,Less Labour More Space,227135.6673,Goods:1,-0.085390659
+Retail,Less Labour More Space,227135.6673,Services:1,-0.342959228
+Retail,Less Labour More Space,227135.6673,Internal Services:1,-0.008612602
+Retail,Less Labour More Space,227135.6673,Receipts:1,-0.260744789
+Retail,Less Labour More Space,227135.6673,Labour:1,-0.172055664
+Retail,Less Labour More Space,227135.6673,Space:1,-0.006939091
+Retail,More Labour Less Space,10203871.95,Goods,5.30616E-05
+Retail,More Labour Less Space,10203871.95,Services,0.999975845
+Retail,More Labour Less Space,10203871.95,Internal Services,0
+Retail,More Labour Less Space,10203871.95,Receipts,0.001431817
+Retail,More Labour Less Space,10203871.95,Labour,0
+Retail,More Labour Less Space,10203871.95,Goods:1,-0.093929725
+Retail,More Labour Less Space,10203871.95,Services:1,-0.377255151
+Retail,More Labour Less Space,10203871.95,Internal Services:1,-0.009473863
+Retail,More Labour Less Space,10203871.95,Receipts:1,-0.273532853
+Retail,More Labour Less Space,10203871.95,Labour:1,-0.437713314
+Retail,More Labour Less Space,10203871.95,Space:1,-0.002544333
+Retail,More Labour More Space,163948118.1,Goods,4.82378E-05
+Retail,More Labour More Space,163948118.1,Services,0.999978041
+Retail,More Labour More Space,163948118.1,Internal Services,0
+Retail,More Labour More Space,163948118.1,Receipts,0.001301652
+Retail,More Labour More Space,163948118.1,Labour,0
+Retail,More Labour More Space,163948118.1,Goods:1,-0.085390659
+Retail,More Labour More Space,163948118.1,Services:1,-0.342959228
+Retail,More Labour More Space,163948118.1,Internal Services:1,-0.008612602
+Retail,More Labour More Space,163948118.1,Receipts:1,-0.260744789
+Retail,More Labour More Space,163948118.1,Labour:1,-0.516167013
+Retail,More Labour More Space,163948118.1,Space:1,-0.006939091
+Institutions,EV,0,Goods,0
+Institutions,EV,0,Services,0.87992289
+Institutions,EV,0,Internal Services,0
+Institutions,EV,0,Receipts,0.268235259
+Institutions,EV,0,Labour,0
+Institutions,EV,0,Goods:1,-0.077731394
+Institutions,EV,0,Services:1,-0.287763563
+Institutions,EV,0,Internal Services:1,-0.031427043
+Institutions,EV,0,Receipts:1,-0.477364047
+Institutions,EV,0,Labour:1,-0.70465758
+Institutions,EV,0,Space:1,-0.005915358
+Institutions,Less Labour Less Space,1.55606E+11,Goods,0
+Institutions,Less Labour Less Space,1.55606E+11,Services,0.87992289
+Institutions,Less Labour Less Space,1.55606E+11,Internal Services,0
+Institutions,Less Labour Less Space,1.55606E+11,Receipts,0.268235259
+Institutions,Less Labour Less Space,1.55606E+11,Labour,0
+Institutions,Less Labour Less Space,1.55606E+11,Goods:1,-0.077731394
+Institutions,Less Labour Less Space,1.55606E+11,Services:1,-0.287763563
+Institutions,Less Labour Less Space,1.55606E+11,Internal Services:1,-0.031427043
+Institutions,Less Labour Less Space,1.55606E+11,Receipts:1,-0.477364047
+Institutions,Less Labour Less Space,1.55606E+11,Labour:1,-0.234885869
+Institutions,Less Labour Less Space,1.55606E+11,Space:1,-0.001973036
+Institutions,Less Labour More Space,1.6357E+14,Goods,0
+Institutions,Less Labour More Space,1.6357E+14,Services,0.87992289
+Institutions,Less Labour More Space,1.6357E+14,Internal Services,0
+Institutions,Less Labour More Space,1.6357E+14,Receipts,0.268235259
+Institutions,Less Labour More Space,1.6357E+14,Labour,0
+Institutions,Less Labour More Space,1.6357E+14,Goods:1,-0.077731394
+Institutions,Less Labour More Space,1.6357E+14,Services:1,-0.287763563
+Institutions,Less Labour More Space,1.6357E+14,Internal Services:1,-0.031427043
+Institutions,Less Labour More Space,1.6357E+14,Receipts:1,-0.477364047
+Institutions,Less Labour More Space,1.6357E+14,Labour:1,-0.234885869
+Institutions,Less Labour More Space,1.6357E+14,Space:1,-0.005919106
+Institutions,More Labour Less Space,4.61362E+19,Goods,0
+Institutions,More Labour Less Space,4.61362E+19,Services,0.87992289
+Institutions,More Labour Less Space,4.61362E+19,Internal Services,0
+Institutions,More Labour Less Space,4.61362E+19,Receipts,0.268235259
+Institutions,More Labour Less Space,4.61362E+19,Labour,0
+Institutions,More Labour Less Space,4.61362E+19,Goods:1,-0.077731394
+Institutions,More Labour Less Space,4.61362E+19,Services:1,-0.287763563
+Institutions,More Labour Less Space,4.61362E+19,Internal Services:1,-0.031427043
+Institutions,More Labour Less Space,4.61362E+19,Receipts:1,-0.477364047
+Institutions,More Labour Less Space,4.61362E+19,Labour:1,-0.704657582
+Institutions,More Labour Less Space,4.61362E+19,Space:1,-0.001973036
+Institutions,More Labour More Space,4.85235E+22,Goods,0
+Institutions,More Labour More Space,4.85235E+22,Services,0.87992289
+Institutions,More Labour More Space,4.85235E+22,Internal Services,0
+Institutions,More Labour More Space,4.85235E+22,Receipts,0.268235259
+Institutions,More Labour More Space,4.85235E+22,Labour,0
+Institutions,More Labour More Space,4.85235E+22,Goods:1,-0.077731394
+Institutions,More Labour More Space,4.85235E+22,Services:1,-0.287763563
+Institutions,More Labour More Space,4.85235E+22,Internal Services:1,-0.031427043
+Institutions,More Labour More Space,4.85235E+22,Receipts:1,-0.477364047
+Institutions,More Labour More Space,4.85235E+22,Labour:1,-0.704657582
+Institutions,More Labour More Space,4.85235E+22,Space:1,-0.005919106
+Government,EV,1,Goods,0.001690018
+Government,EV,1,Services,0.137056474
+Government,EV,1,Internal Services,0
+Government,EV,1,Receipts,0.980798569
+Government,EV,1,Labour,0
+Government,EV,1,Goods:1,-0.039137326
+Government,EV,1,Services:1,-0.19811741
+Government,EV,1,Internal Services:1,-0.04187324
+Government,EV,1,Receipts:1,-0.863891736
+Government,EV,1,Labour:1,-0.027326121
+Government,EV,1,Space:1,-8.33918E-05
+Government,Less Labour Less Space,1.345562183,Goods,0.021219528
+Government,Less Labour Less Space,1.345562183,Services,1.720854076
+Government,Less Labour Less Space,1.345562183,Internal Services,0
+Government,Less Labour Less Space,1.345562183,Receipts,0
+Government,Less Labour Less Space,1.345562183,Labour,0
+Government,Less Labour Less Space,1.345562183,Goods:1,-0.491400555
+Government,Less Labour Less Space,1.345562183,Services:1,-2.487523168
+Government,Less Labour Less Space,1.345562183,Internal Services:1,-0.525752152
+Government,Less Labour Less Space,1.345562183,Receipts:1,-0.257824485
+Government,Less Labour Less Space,1.345562183,Labour:1,-0.142872145
+Government,Less Labour Less Space,1.345562183,Space:1,-0.000505948
+Government,Less Labour More Space,1.54650928,Goods,0.021219528
+Government,Less Labour More Space,1.54650928,Services,1.720854076
+Government,Less Labour More Space,1.54650928,Internal Services,0
+Government,Less Labour More Space,1.54650928,Receipts,0
+Government,Less Labour More Space,1.54650928,Labour,0
+Government,Less Labour More Space,1.54650928,Goods:1,-0.491400555
+Government,Less Labour More Space,1.54650928,Services:1,-2.487523168
+Government,Less Labour More Space,1.54650928,Internal Services:1,-0.525752152
+Government,Less Labour More Space,1.54650928,Receipts:1,-0.257824485
+Government,Less Labour More Space,1.54650928,Labour:1,-0.142872145
+Government,Less Labour More Space,1.54650928,Space:1,-0.001517845
+Government,More Labour Less Space,3.150567469,Goods,0.021219528
+Government,More Labour Less Space,3.150567469,Services,1.720854076
+Government,More Labour Less Space,3.150567469,Internal Services,0
+Government,More Labour Less Space,3.150567469,Receipts,0
+Government,More Labour Less Space,3.150567469,Labour,0
+Government,More Labour Less Space,3.150567469,Goods:1,-0.491400555
+Government,More Labour Less Space,3.150567469,Services:1,-2.487523168
+Government,More Labour Less Space,3.150567469,Internal Services:1,-0.525752152
+Government,More Labour Less Space,3.150567469,Receipts:1,-0.257824485
+Government,More Labour Less Space,3.150567469,Labour:1,-0.428616434
+Government,More Labour Less Space,3.150567469,Space:1,-0.000505948
+Government,More Labour More Space,3.62107518,Goods,0.021219528
+Government,More Labour More Space,3.62107518,Services,1.720854076
+Government,More Labour More Space,3.62107518,Internal Services,0
+Government,More Labour More Space,3.62107518,Receipts,0
+Government,More Labour More Space,3.62107518,Labour,0
+Government,More Labour More Space,3.62107518,Goods:1,-0.491400555
+Government,More Labour More Space,3.62107518,Services:1,-2.487523168
+Government,More Labour More Space,3.62107518,Internal Services:1,-0.525752152
+Government,More Labour More Space,3.62107518,Receipts:1,-0.257824485
+Government,More Labour More Space,3.62107518,Labour:1,-0.428616434
+Government,More Labour More Space,3.62107518,Space:1,-0.001517845
+Government,More Spending More Revenue,29.15249003,Goods,0
+Government,More Spending More Revenue,29.15249003,Services,0
+Government,More Spending More Revenue,29.15249003,Internal Services,0
+Government,More Spending More Revenue,29.15249003,Receipts,1.149437531
+Government,More Spending More Revenue,29.15249003,Labour,0
+Government,More Spending More Revenue,29.15249003,Goods:1,0
+Government,More Spending More Revenue,29.15249003,Services:1,0
+Government,More Spending More Revenue,29.15249003,Internal Services:1,0
+Government,More Spending More Revenue,29.15249003,Receipts:1,-1.092633756
+Government,More Spending More Revenue,29.15249003,Labour:1,0
+Government,More Spending More Revenue,29.15249003,Space:1,0
+Government,Less Spending More Revenue,73.99144056,Goods,0
+Government,Less Spending More Revenue,73.99144056,Services,0
+Government,Less Spending More Revenue,73.99144056,Internal Services,0
+Government,Less Spending More Revenue,73.99144056,Receipts,1.053344607
+Government,Less Spending More Revenue,73.99144056,Labour,0
+Government,Less Spending More Revenue,73.99144056,Goods:1,0
+Government,Less Spending More Revenue,73.99144056,Services:1,0
+Government,Less Spending More Revenue,73.99144056,Internal Services:1,0
+Government,Less Spending More Revenue,73.99144056,Receipts:1,-0.894086983
+Government,Less Spending More Revenue,73.99144056,Labour:1,0
+Government,Less Spending More Revenue,73.99144056,Space:1,0
+Government,More Spending Less Revenue,3.171771995,Goods,0
+Government,More Spending Less Revenue,3.171771995,Services,0
+Government,More Spending Less Revenue,3.171771995,Internal Services,0
+Government,More Spending Less Revenue,3.171771995,Receipts,0.946655391
+Government,More Spending Less Revenue,3.171771995,Labour,0
+Government,More Spending Less Revenue,3.171771995,Goods:1,0
+Government,More Spending Less Revenue,3.171771995,Services:1,0
+Government,More Spending Less Revenue,3.171771995,Internal Services:1,0
+Government,More Spending Less Revenue,3.171771995,Receipts:1,-0.631451873
+Government,More Spending Less Revenue,3.171771995,Labour:1,0
+Government,More Spending Less Revenue,3.171771995,Space:1,0
+Government,Less Spending Less Revenue,5.356273509,Goods,0
+Government,Less Spending Less Revenue,5.356273509,Services,0
+Government,Less Spending Less Revenue,5.356273509,Internal Services,0
+Government,Less Spending Less Revenue,5.356273509,Receipts,0.850562467
+Government,Less Spending Less Revenue,5.356273509,Labour,0
+Government,Less Spending Less Revenue,5.356273509,Goods:1,0
+Government,Less Spending Less Revenue,5.356273509,Services:1,0
+Government,Less Spending Less Revenue,5.356273509,Internal Services:1,0
+Government,Less Spending Less Revenue,5.356273509,Receipts:1,-0.4329051
+Government,Less Spending Less Revenue,5.356273509,Labour:1,0
+Government,Less Spending Less Revenue,5.356273509,Space:1,0
+Good Importers,EV,0,Goods,1
+Good Importers,EV,0,Services,0
+Good Importers,EV,0,Internal Services,0
+Good Importers,EV,0,Receipts,0
+Good Importers,EV,0,Labour,0
+Good Importers,EV,0,Goods:1,0
+Good Importers,EV,0,Services:1,0
+Good Importers,EV,0,Internal Services:1,0
+Good Importers,EV,0,Receipts:1,0
+Good Importers,EV,0,Labour:1,0
+Good Importers,EV,0,Space:1,0
+Service Importers,EV,0,Goods,0
+Service Importers,EV,0,Services,1
+Service Importers,EV,0,Internal Services,0
+Service Importers,EV,0,Receipts,0
+Service Importers,EV,0,Labour,0
+Service Importers,EV,0,Goods:1,0
+Service Importers,EV,0,Services:1,0
+Service Importers,EV,0,Internal Services:1,0
+Service Importers,EV,0,Receipts:1,0
+Service Importers,EV,0,Labour:1,0
+Service Importers,EV,0,Space:1,0
+Receipt Importers,EV,0,Goods,0
+Receipt Importers,EV,0,Services,0
+Receipt Importers,EV,0,Internal Services,0
+Receipt Importers,EV,0,Receipts,1
+Receipt Importers,EV,0,Labour,0
+Receipt Importers,EV,0,Goods:1,0
+Receipt Importers,EV,0,Services:1,0
+Receipt Importers,EV,0,Internal Services:1,0
+Receipt Importers,EV,0,Receipts:1,0
+Receipt Importers,EV,0,Labour:1,0
+Receipt Importers,EV,0,Space:1,0
+Good Exporters,EV,0,Goods,0
+Good Exporters,EV,0,Services,0
+Good Exporters,EV,0,Internal Services,0
+Good Exporters,EV,0,Receipts,0
+Good Exporters,EV,0,Labour,0
+Good Exporters,EV,0,Goods:1,-1
+Good Exporters,EV,0,Services:1,0
+Good Exporters,EV,0,Internal Services:1,0
+Good Exporters,EV,0,Receipts:1,0
+Good Exporters,EV,0,Labour:1,0
+Good Exporters,EV,0,Space:1,0
+Service Exporters,EV,0,Goods,0
+Service Exporters,EV,0,Services,0
+Service Exporters,EV,0,Internal Services,0
+Service Exporters,EV,0,Receipts,0
+Service Exporters,EV,0,Labour,0
+Service Exporters,EV,0,Goods:1,0
+Service Exporters,EV,0,Services:1,-1
+Service Exporters,EV,0,Internal Services:1,0
+Service Exporters,EV,0,Receipts:1,0
+Service Exporters,EV,0,Labour:1,0
+Service Exporters,EV,0,Space:1,0
+Receipt Exporters,EV,0,Goods,0
+Receipt Exporters,EV,0,Services,0
+Receipt Exporters,EV,0,Internal Services,0
+Receipt Exporters,EV,0,Receipts,0
+Receipt Exporters,EV,0,Labour,0
+Receipt Exporters,EV,0,Goods:1,0
+Receipt Exporters,EV,0,Services:1,0
+Receipt Exporters,EV,0,Internal Services:1,0
+Receipt Exporters,EV,0,Receipts:1,-1
+Receipt Exporters,EV,0,Labour:1,0
+Receipt Exporters,EV,0,Space:1,0
+Good Importers,Less,19.5,Goods,0
+Good Importers,Less,19.5,Services,0
+Good Importers,Less,19.5,Internal Services,0
+Good Importers,Less,19.5,Receipts,0
+Good Importers,Less,19.5,Labour,0
+Good Importers,Less,19.5,Goods:1,0
+Good Importers,Less,19.5,Services:1,0
+Good Importers,Less,19.5,Internal Services:1,0
+Good Importers,Less,19.5,Receipts:1,0
+Good Importers,Less,19.5,Labour:1,0
+Good Importers,Less,19.5,Space:1,0
+Service Importers,Less,7,Goods,0
+Service Importers,Less,7,Services,0
+Service Importers,Less,7,Internal Services,0
+Service Importers,Less,7,Receipts,0
+Service Importers,Less,7,Labour,0
+Service Importers,Less,7,Goods:1,0
+Service Importers,Less,7,Services:1,0
+Service Importers,Less,7,Internal Services:1,0
+Service Importers,Less,7,Receipts:1,0
+Service Importers,Less,7,Labour:1,0
+Service Importers,Less,7,Space:1,0
+Receipt Importers,Less,0.5,Goods,0
+Receipt Importers,Less,0.5,Services,0
+Receipt Importers,Less,0.5,Internal Services,0
+Receipt Importers,Less,0.5,Receipts,0
+Receipt Importers,Less,0.5,Labour,0
+Receipt Importers,Less,0.5,Goods:1,0
+Receipt Importers,Less,0.5,Services:1,0
+Receipt Importers,Less,0.5,Internal Services:1,0
+Receipt Importers,Less,0.5,Receipts:1,0
+Receipt Importers,Less,0.5,Labour:1,0
+Receipt Importers,Less,0.5,Space:1,0
+Good Exporters,Less,19.5,Goods,0
+Good Exporters,Less,19.5,Services,0
+Good Exporters,Less,19.5,Internal Services,0
+Good Exporters,Less,19.5,Receipts,0
+Good Exporters,Less,19.5,Labour,0
+Good Exporters,Less,19.5,Goods:1,0
+Good Exporters,Less,19.5,Services:1,0
+Good Exporters,Less,19.5,Internal Services:1,0
+Good Exporters,Less,19.5,Receipts:1,0
+Good Exporters,Less,19.5,Labour:1,0
+Good Exporters,Less,19.5,Space:1,0
+Service Exporters,Less,7,Goods,0
+Service Exporters,Less,7,Services,0
+Service Exporters,Less,7,Internal Services,0
+Service Exporters,Less,7,Receipts,0
+Service Exporters,Less,7,Labour,0
+Service Exporters,Less,7,Goods:1,0
+Service Exporters,Less,7,Services:1,0
+Service Exporters,Less,7,Internal Services:1,0
+Service Exporters,Less,7,Receipts:1,0
+Service Exporters,Less,7,Labour:1,0
+Service Exporters,Less,7,Space:1,0
+Receipt Exporters,Less,0.5,Goods,0
+Receipt Exporters,Less,0.5,Services,0
+Receipt Exporters,Less,0.5,Internal Services,0
+Receipt Exporters,Less,0.5,Receipts,0
+Receipt Exporters,Less,0.5,Labour,0
+Receipt Exporters,Less,0.5,Goods:1,0
+Receipt Exporters,Less,0.5,Services:1,0
+Receipt Exporters,Less,0.5,Internal Services:1,0
+Receipt Exporters,Less,0.5,Receipts:1,0
+Receipt Exporters,Less,0.5,Labour:1,0
+Receipt Exporters,Less,0.5,Space:1,0
+Good Importers,More,112.9062866,Goods,1
+Good Importers,More,112.9062866,Services,0
+Good Importers,More,112.9062866,Internal Services,0
+Good Importers,More,112.9062866,Receipts,0
+Good Importers,More,112.9062866,Labour,0
+Good Importers,More,112.9062866,Goods:1,0
+Good Importers,More,112.9062866,Services:1,0
+Good Importers,More,112.9062866,Internal Services:1,0
+Good Importers,More,112.9062866,Receipts:1,0
+Good Importers,More,112.9062866,Labour:1,0
+Good Importers,More,112.9062866,Space:1,0
+Service Importers,More,5.975842639,Goods,0
+Service Importers,More,5.975842639,Services,1
+Service Importers,More,5.975842639,Internal Services,0
+Service Importers,More,5.975842639,Receipts,0
+Service Importers,More,5.975842639,Labour,0
+Service Importers,More,5.975842639,Goods:1,0
+Service Importers,More,5.975842639,Services:1,0
+Service Importers,More,5.975842639,Internal Services:1,0
+Service Importers,More,5.975842639,Receipts:1,0
+Service Importers,More,5.975842639,Labour:1,0
+Service Importers,More,5.975842639,Space:1,0
+Receipt Importers,More,0.000367165,Goods,0
+Receipt Importers,More,0.000367165,Services,0
+Receipt Importers,More,0.000367165,Internal Services,0
+Receipt Importers,More,0.000367165,Receipts,1
+Receipt Importers,More,0.000367165,Labour,0
+Receipt Importers,More,0.000367165,Goods:1,0
+Receipt Importers,More,0.000367165,Services:1,0
+Receipt Importers,More,0.000367165,Internal Services:1,0
+Receipt Importers,More,0.000367165,Receipts:1,0
+Receipt Importers,More,0.000367165,Labour:1,0
+Receipt Importers,More,0.000367165,Space:1,0
+Good Exporters,More,1781.278194,Goods,0
+Good Exporters,More,1781.278194,Services,0
+Good Exporters,More,1781.278194,Internal Services,0
+Good Exporters,More,1781.278194,Receipts,0
+Good Exporters,More,1781.278194,Labour,0
+Good Exporters,More,1781.278194,Goods:1,-1
+Good Exporters,More,1781.278194,Services:1,0
+Good Exporters,More,1781.278194,Internal Services:1,0
+Good Exporters,More,1781.278194,Receipts:1,0
+Good Exporters,More,1781.278194,Labour:1,0
+Good Exporters,More,1781.278194,Space:1,0
+Service Exporters,More,36366332.13,Goods,0
+Service Exporters,More,36366332.13,Services,0
+Service Exporters,More,36366332.13,Internal Services,0
+Service Exporters,More,36366332.13,Receipts,0
+Service Exporters,More,36366332.13,Labour,0
+Service Exporters,More,36366332.13,Goods:1,0
+Service Exporters,More,36366332.13,Services:1,-1
+Service Exporters,More,36366332.13,Internal Services:1,0
+Service Exporters,More,36366332.13,Receipts:1,0
+Service Exporters,More,36366332.13,Labour:1,0
+Service Exporters,More,36366332.13,Space:1,0
+Receipt Exporters,More,0.007597723,Goods,0
+Receipt Exporters,More,0.007597723,Services,0
+Receipt Exporters,More,0.007597723,Internal Services,0
+Receipt Exporters,More,0.007597723,Receipts,0
+Receipt Exporters,More,0.007597723,Labour,0
+Receipt Exporters,More,0.007597723,Goods:1,0
+Receipt Exporters,More,0.007597723,Services:1,0
+Receipt Exporters,More,0.007597723,Internal Services:1,0
+Receipt Exporters,More,0.007597723,Receipts:1,-1
+Receipt Exporters,More,0.007597723,Labour:1,0
+Receipt Exporters,More,0.007597723,Space:1,0

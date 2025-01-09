@@ -1,0 +1,55 @@
+Activity,Commodity,MorU,Coefficient,Stdev,Amount
+Industries,Goods,M,0.068714678,0,97565637330.94
+Industries,Goods,U,-0.011760841,0,-56324467961.49
+Industries,Services,U,-0.026527823,0,-56096017623.07
+Industries,Services,M,0.481188451,0,73222182077.17
+Industries,Internal Services,U,-0.10683977,0,-18873705365.08
+Industries,Receipts,U,-0.053952992,0,-35031191115.44
+Industries,Labour,U,-0.023812766,0,-15298636726.88
+Industries,Space,U,-0.625303879,0,-23320973098.41
+Office Support,Internal Services,M,1,0,29015074432.00
+Office Support,Labour,U,-0.061276354,0,-38550420241.13
+Office Support,Space,U,-0.003213487,0,-228677348.84
+Retail,Goods,U,-0.002750456,0,-3899808031.47
+Retail,Services,U,-0.029151029,0,-12839676843.15
+Retail,Services,M,0.692299892,0,41939843298.94
+Retail,Receipts,U,-0.077539388,0,-12971752580.78
+Retail,Labour,U,-0.027685628,0,-12754942081.83
+Retail,Space,U,-0.004710913,0,-245780335.05
+Retail,Internal Services,U,-0.094738625,0,-974087153.56
+Office Support,Goods,U,-0.000838246,0,-2365324173.80
+Office Support,Services,U,-0.025132686,0,-29594783998.78
+Office Support,Services,M,0.714306363,0,84180016132.49
+Office Support,Receipts,U,-0.114382455,0,-36006452963.85
+Institutions,Goods,U,-0.00252534,0,-2842469667.97
+Institutions,Services,U,-0.022781563,0,-9582862883.96
+Institutions,Services,M,0.919656658,0,36040362295.48
+Institutions,Receipts,U,-0.111144569,0,-20477213084.76
+Institutions,Labour,U,-0.041294699,0,-18092884634.20
+Institutions,Space,U,-0.002901081,0,-147817335.50
+Institutions,Internal Services,U,-0.2199893,0,-2603782595.53
+Institutions,Receipts,M,0.35970589,0,12853619303.72
+Retail,Goods,M,0.000265308,0,2629703.01
+Retail,Receipts,M,0.007159086,0,31993831.83
+Government,Goods,U,-0.013650015,0,-6134653444.89
+Government,Goods,M,0.004243906,0,264904974.56
+Government,Services,U,-0.177680228,0,-31054284719.82
+Government,Services,M,0.17208541,0,21483173866.46
+Government,Internal Services,U,-0.525752127,0,-6563499111.67
+Government,Receipts,U,-0.197838067,0,-138830808563.58
+Government,Labour,U,-0.067837058,0,-3387516256.50
+Government,Space,U,-0.001039521,0,-12977400.57
+Government,Receipts,M,0.303184538,0,184723997726.19
+Households,Goods,U,-440.9634368,0,-32915301937.49
+Households,Goods,M,72.19604116,0,152056822.28
+Households,Services,U,-4457.943846,0,-129460607801.04
+Households,Receipts,M,11009.02795,0,92418290225.59
+Households,Receipts,U,-4024.778212,0,-44448901053.00
+Households,Labour,M,3126.811537,0,87638812997.90
+Households,Space,U,-275.9547342,0,-3227556987.19
+Good Importers,Goods,M,0.654509643,0,72796887517.87
+Service Importers,Services,M,0.15576419,0,41769840927.82
+Receipt Importers,Receipts,M,0.000748545,0,11139542.92
+Good Exporters,Goods,U,-0.55312131,0,-70026555249.20
+Service Exporters,Services,U,-0.195298167,0,-42085120480.74
+Receipt Exporters,Receipts,U,-0.023175635,0,-346453618.57

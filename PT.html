@@ -1,0 +1,1218 @@
+<p>The Person Transport (PT) module generates travel for all residents in Oregon and the halo region. The PT module consists of two jointly run sub-components: <a href="https://github.com/tlumip/tlumip/wiki/PT#short-distance-travel-sdt">Short-Distance Travel (SDT)</a> and <a href="https://github.com/tlumip/tlumip/wiki/PT#long-distance-travel-ldt">Long-Distance Travel (LDT)</a>.</p>
+
+<h1 id="tableofcontents">Table of Contents</h1>
+
+<ul>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#overview">Overview</a>
+
+<ul>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#short-distance-travel-sdt">Short-Distance Travel (SDT)</a>
+
+<ul>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#accessibilities-tour-mode-choice-and-destination-choice-logsums">Accessibilities (Tour Mode Choice and Destination Choice Logsums)</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#auto-ownership-model">Auto Ownership Model</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#workplace-location-choice-model">Workplace Location Choice Model</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#day-pattern-models">Day Pattern Models</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#tour-scheduling-model">Tour Scheduling Model</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#primary-tour-destination-choice-model">Primary Tour Destination Choice Model</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#tour-primary-mode-choice-model">Tour Primary Mode Choice Model</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#intermediate-stop-location-model">Intermediate Stop Location Model</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#intermediate-stop-duration-model">Intermediate Stop Duration Model</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#work-based-activity-duration-model">Work-Based Activity Duration Model</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#trip-mode-choice-model">Trip Mode Choice Model</a></li>
+</ul></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#long-distance-travel-ldt">Long-Distance Travel (LDT)</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#binary-choice-model">Binary Choice Model</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#day-pattern-choice-model">Day Pattern Choice Model</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#scheduling-model">Scheduling Model</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#internal-external-choice-model">Internal-External Choice Model</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#destination-choice-model">Destination Choice Model</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#mode-choice-model">Mode Choice Model</a></li>
+</ul></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#running-pt">Running PT</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#setup-pt">Setup PT</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#run-pt">Run PT</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#inputs">Inputs</a>
+
+<ul>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#short-distance-travel-sdt-1">Short-Distance Travel (SDT)</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#long-distance-travel-ldt-1">Long-Distance Travel (LDT)</a></li>
+</ul></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#outputs">Outputs</a>
+
+<ul>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#short-distance-travel-sdt-output-files">Short-Distance Travel (SDT)</a></li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#long-distance-travel-ldt-output-files">Long-Distance Travel (LDT)</a></li>
+</ul></li>
+</ul>
+
+<h1 id="overview">Overview</h1>
+
+<p>PT consists of two jointly run sub-components: </p>
+
+<ol>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#short-distance-travel-sdt">Short-Distance Travel (SDT)</a> - predicts all regular work commutes regardless of length and non-commute travel patterns less than or equal to 50 miles in length.</li>
+<li><a href="https://github.com/tlumip/tlumip/wiki/PT#long-distance-travel-ldt">Long-Distance Travel (LDT)</a> - predicts non-commute travel patterns greater than 50 miles.</li>
+</ol>
+
+<p>PT returns a list of short- and long-distance tours and trips with attributes including origin and destination alphazone, start time, duration and mode. PT also provides zone-to-zone O-D matrices for person auto and (inter- and intra-city) transit trips by time period and short distance tour mode choice and destination choice logsums by household category. More details about the outputs are provided in <a href="https://github.com/tlumip/tlumip/wiki/PT#outputs">Outputs</a>.</p>
+
+<p>A flow chart illustrating the PT module is shown below.</p>
+
+<figure>
+<img src="images/ModuleFlow_PT.png" alt="PT Flow Chart" />
+<figcaption>PT Flow Chart</figcaption></figure>
+
+
+
+<p>Both SDT and LDT components operate in a micro-simulation framework and rely on the attributes of the synthetic population (from <a href="https://github.com/tlumip/tlumip/wiki/SPG">SPG2</a>) and travel skims (from <a href="https://github.com/tlumip/tlumip/wiki/Traffic-Assignment">Traffic Assignment-TA</a> and <a href="https://github.com/tlumip/tlumip/wiki/Transit-Assignment">Transit Assignment-TR</a>). The SDT component also uses labor flows from the <a href="https://github.com/tlumip/tlumip/wiki/AA">Activity Allocation (AA)</a> module.</p>
+
+<p>First, the SDT pre-calculates <a href="https://github.com/tlumip/tlumip/wiki/PT#accessibilities-tour-mode-choice-and-destination-choice-logsums">mode choice and destination choice logsums</a> as measures of travel accessibilities, expressed in utiles. Mode choice logsums represent the utility of travel across all modes of transportation for a given combination of purpose, <a href="https://github.com/tlumip/tlumip/wiki/PT#household-market-segment">auto sufficiency and household income</a> for each origin and destination alpha zone. Mode choice logsums for certain combinations of purpose, auto sufficiency and income are ‘squeezed’, or collapsed, from an alpha zone level to a beta zone level for use in <a href="https://github.com/tlumip/tlumip/wiki/AA">AA</a>. This is done by simply averaging all alpha zone pairs within each beta zone pair, and adding a fixed dis-utility for travel to beta zones representing world markets.</p>
+
+<p>The destination choice logsums represent the overall ability of travelers to access all potential destination zones for a given purpose, <a href="https://github.com/tlumip/tlumip/wiki/PT#household-market-segment">auto sufficiency, and income</a> across all transportation modes from each origin zone. Destination choice utilities reflect accessibility as a utility value from each origin zone to all destinations, where the accessibility is weighted by the cost of travel across all modes of transportation and the number of activities (or size) of each destination zone.</p>
+
+<p>The <a href="https://github.com/tlumip/tlumip/wiki/PT#auto-ownership-model">SDT Auto Ownership Model</a> uses destination choice accessibilities and household attributes to predict the total number of vehicles owned by each household in the population. Next, the <a href="https://github.com/tlumip/tlumip/wiki/PT#workplace-location-choice-model">SDT Workplace Location Choice Model</a> assigns a workplace location for every worker in the population using the labor flows from the <a href="https://github.com/tlumip/tlumip/wiki/AA">AA module</a> and the relevant mode choice logsum for the worker.</p>
+
+<p>The destination choice logsums calculated by SDT are also input to the <a href="https://github.com/tlumip/tlumip/wiki/PT#binary-choice-model">LDT Binary Choice Model</a> to predict the probability of engaging in long-distance travel. The accessibilities allow the model to capture the effect that people who have access to many destinations within a short distance are less likely to need to make long distance trips. Given the long-term choice of travel, the <a href="https://github.com/tlumip/tlumip/wiki/PT#day-pattern-choice-model">LDT Pattern Choice Model</a> then determines if travel occurs on the simulation day and if so <a href="https://github.com/tlumip/tlumip/wiki/PT#ldt-day-patterns">what type</a>. The long-distance travel choice patterns are provided back to the SDT to determine eligibility to generate short-distance travel; persons who are making out-of-town long-distance travel are prohibited from generating short-distance travel. </p>
+
+<p>At this stage, short-distance and long-distance tours are identified and are modeled independently by <a href="https://github.com/tlumip/tlumip/wiki/PT#short-distance-travel-sdt">SDT</a> and <a href="https://github.com/tlumip/tlumip/wiki/PT#long-distance-travel-ldt">LDT</a>. </p>
+
+<p>For the short-distance tours, first, the SDT constructs a daily activity pattern by predicting the number, purpose, and sequence of activities (<a href="https://github.com/tlumip/tlumip/wiki/PT#day-pattern-models">SDT Day Pattern Choice Model</a>). Next, for all tours in a day pattern, departure-from-home and arrival-back-home times are determined (<a href="https://github.com/tlumip/tlumip/wiki/PT#tour-scheduling-model">SDT Tour Scheduling Model</a>). A location (alpha zone) of the primary destination of a non-work tour is assigned in the <a href="https://github.com/tlumip/tlumip/wiki/PT#primary-tour-destination-choice-model">SDT Primary Tour Destination Choice Model</a>. The <a href="https://github.com/tlumip/tlumip/wiki/PT#tour-primary-mode-choice-model">SDT Tour Mode Choice Model</a> then chooses a primary mode to the entire tour. Next, the alpha zone location and the duration of intermediate stops are predicted in the <a href="https://github.com/tlumip/tlumip/wiki/PT#intermediate-stop-location-model">SDT Intermediate Stop Location Model</a> and the <a href="https://github.com/tlumip/tlumip/wiki/PT#intermediate-stop-duration-model">SDT Intermediate Stop Duration Model</a> respectively. The <a href="https://github.com/tlumip/tlumip/wiki/PT#work-based-activity-duration-model">SDT Work-Based Activity Duration Model</a> then forecasts duration of the work-based sub-tour activities. Lastly, contingent on the tour mode, trip modes are chosen in the <a href="https://github.com/tlumip/tlumip/wiki/PT#trip-mode-choice-model">SDT Trip Model Choice Model</a>. The SDT person trips are written out in the “Trips_SDTPerson.csv” file.</p>
+
+<p>For the long-distance tours, first, the <a href="https://github.com/tlumip/tlumip/wiki/PT#scheduling-model">LDT Scheduling Model</a> assigns departure time, arrival time, and duration to fully define tours’ schedule. Next, the <a href="https://github.com/tlumip/tlumip/wiki/PT#internal-external-choice-model">LDT Internal-External Binary Choice Model</a> predicts whether a tour’s destination will be within or beyond the bound of the model area. Tours’ destination zones are then selected in the <a href="https://github.com/tlumip/tlumip/wiki/PT#destination-choice-model">LDT Destination Choice Model</a>. Lastly, the <a href="https://github.com/tlumip/tlumip/wiki/PT#mode-choice-model">LDT Mode Choice Model</a> chooses trips modes. The LDT person trips are written out in the “Trips_LDTPerson.csv” file.
+The person trips out of the two PT components are assigned together to the model network in the <a href="https://github.com/tlumip/tlumip/wiki/Traffic-Assignment">Traffic Assignment (TA)</a> and <a href="https://github.com/tlumip/tlumip/wiki/Transit-Assignment">Transit Assignment (TR)</a> modules.</p>
+
+<p>The two PT components are described in more detail below.</p>
+
+<h2 id="short-distancetravelsdt">Short-Distance Travel (SDT)</h2>
+
+<h3 id="accessibilitiestourmodechoiceanddestinationchoicelogsums">Accessibilities (Tour Mode Choice and Destination Choice Logsums)</h3>
+
+<p>The SDT first pre-calculates tour model choice and tour destination choice logsums as measures of travel accessibility. The tour model choice logsum represents travel cost between two zones and are calculated by activity purpose and household market segment (auto sufficiency and household income - see the table below). The destination choice logsum represents the overall ability of travelers to access any destination and are function of origin and destination attributes. The accessibilities are also input to the LDT component.</p>
+
+<h4 id="householdmarketsegment">Household Market Segment</h4>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Segment</th>
+	<th style="text-align:left;">Income (2000 dollars)</th>
+	<th style="text-align:left;">Auto Sufficiency</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">0</td>
+	<td style="text-align:left;">Low (&lt;$30k)</td>
+	<td style="text-align:left;">autos=0</td>
+</tr>
+<tr>
+	<td style="text-align:left;">1</td>
+	<td style="text-align:left;">Low (&lt;$30k)</td>
+	<td style="text-align:left;">autos&lt;workers</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2</td>
+	<td style="text-align:left;">Low (&lt;$30k)</td>
+	<td style="text-align:left;">autos&gt;=workers</td>
+</tr>
+<tr>
+	<td style="text-align:left;">3</td>
+	<td style="text-align:left;">Medium ($30k-$60k)</td>
+	<td style="text-align:left;">autos=0</td>
+</tr>
+<tr>
+	<td style="text-align:left;">4</td>
+	<td style="text-align:left;">Medium ($30k-$60k)</td>
+	<td style="text-align:left;">autos&lt;workers</td>
+</tr>
+<tr>
+	<td style="text-align:left;">5</td>
+	<td style="text-align:left;">Medium ($30k-$60k)</td>
+	<td style="text-align:left;">autos&gt;=workers</td>
+</tr>
+<tr>
+	<td style="text-align:left;">6</td>
+	<td style="text-align:left;">High ($60k+)</td>
+	<td style="text-align:left;">autos=0</td>
+</tr>
+<tr>
+	<td style="text-align:left;">7</td>
+	<td style="text-align:left;">High ($60k+)</td>
+	<td style="text-align:left;">autos&lt;workers</td>
+</tr>
+<tr>
+	<td style="text-align:left;">8</td>
+	<td style="text-align:left;">High ($60k+)</td>
+	<td style="text-align:left;">autos&gt;=workers</td>
+</tr>
+</tbody>
+</table>
+<p>In the LDT component, the destination choice accessibilities are used in the <a href="https://github.com/tlumip/tlumip/wiki/PT#binary-choice-model">Binary Choice Model</a> to predict the probability of engaging in long-distance travel. The people who have access to many destinations within a short distance are less likely to make long-distance trips. In the SDT component, the accessibilities influence the <a href="https://github.com/tlumip/tlumip/wiki/PT#auto-ownership-model">Auto Ownership Model</a>, the <a href="https://github.com/tlumip/tlumip/wiki/PT#day-pattern-models">Day Pattern Model</a>, the <a href="https://github.com/tlumip/tlumip/wiki/PT#primary-tour-destination-choice-model">Tour Destination Choice Model</a>, and the <a href="https://github.com/tlumip/tlumip/wiki/PT#tour-scheduling-model">Tour Scheduling Model</a>.</p>
+
+<h3 id="autoownershipmodel">Auto Ownership Model</h3>
+
+<p>Since the Synthetic Population (<a href="https://github.com/tlumip/tlumip/wiki/SPG">SPG2</a>) does not contain auto ownership information, the SDT Auto Ownership Model predicts the total number of vehicles owned by each household in the population. A household is assigned one of the following values:</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Value</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">0</td>
+	<td style="text-align:left;">No autos</td>
+</tr>
+<tr>
+	<td style="text-align:left;">1</td>
+	<td style="text-align:left;">1 auto</td>
+</tr>
+<tr>
+	<td style="text-align:left;">2</td>
+	<td style="text-align:left;">2 auto</td>
+</tr>
+<tr>
+	<td style="text-align:left;">3</td>
+	<td style="text-align:left;">3 or more autos</td>
+</tr>
+</tbody>
+</table>
+<p>The auto ownership is determined based on:</p>
+
+<ul>
+<li>household attributes (household size, employed person, household income)</li>
+<li>Accessibilities (tour mode choice and destination choice logsums)</li>
+</ul>
+
+<h3 id="workplacelocationchoicemodel">Workplace Location Choice Model</h3>
+
+<p>Once the auto ownership information is generated, the SDT Workplace Location Choice Model assigns a workplace location to every worker in the synthetic population.</p>
+
+<p>A workplace location is determined based on:</p>
+
+<ul>
+<li>Labor dollars flows by occupation between beta zones (converted to alpha zones)</li>
+<li>Quantity of labor produced and consumed in each alpha zones</li>
+<li>Mode choice logsum</li>
+</ul>
+
+<p>The model outputs a zonal summary of person’s employment by occupation in “Employment.csv”</p>
+
+<h3 id="daypatternmodels">Day Pattern Models</h3>
+
+<p>For persons eligible for short-distance travel patterns (see <a href="https://github.com/tlumip/tlumip/wiki/PT#binary-choice-model">LDT Binary Choice Model</a>), this model generates a day pattern of activities by predicting the number, purpose, and sequence of activities for each person in the population. A day pattern consists of sequence of activities and a trip is required between each pair of activities in the pattern.
+Following seven activity types are considered:</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Code</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">H</td>
+	<td style="text-align:left;">Home</td>
+</tr>
+<tr>
+	<td style="text-align:left;">W</td>
+	<td style="text-align:left;">Work (including second job), without a work-based sub-tour</td>
+</tr>
+<tr>
+	<td style="text-align:left;">B</td>
+	<td style="text-align:left;">Work (including second job), with a work-based sub-tour</td>
+</tr>
+<tr>
+	<td style="text-align:left;">C</td>
+	<td style="text-align:left;">School</td>
+</tr>
+<tr>
+	<td style="text-align:left;">S</td>
+	<td style="text-align:left;">Shop</td>
+</tr>
+<tr>
+	<td style="text-align:left;">R</td>
+	<td style="text-align:left;">Social/recreation</td>
+</tr>
+<tr>
+	<td style="text-align:left;">O</td>
+	<td style="text-align:left;">Other (including pickup/drop-off)</td>
+</tr>
+</tbody>
+</table>
+<p>A day pattern is chosen from a choice set consisting of the unique day patterns observed for each person type. Five person-type categories are created based on age and student/worker status.</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Person Type</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">Pre-school</td>
+	<td style="text-align:left;">All persons less than 6 years old</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Grade/High School</td>
+	<td style="text-align:left;">All persons older than 5 and younger than 18</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Worker</td>
+	<td style="text-align:left;">All persons older 17 and workers but not students</td>
+</tr>
+<tr>
+	<td style="text-align:left;">College student</td>
+	<td style="text-align:left;">All persons older than 17</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Non-worker</td>
+	<td style="text-align:left;">All persons older than 17 and not students nor workers</td>
+</tr>
+</tbody>
+</table>
+<p>The unique day patterns are combination of number of tours, number of intermediate stops, and activity types. This results in a large number of choices (day patterns) in the choice set for each person-type. The model controls the size of the choice set by generalizing day patterns as below: </p>
+
+<ul>
+<li>One tour with intermediate stops and activity purpose</li>
+<li>Two tours with intermediate stops and no activity purpose</li>
+<li>Three or more tours with no intermediate stops and no activity purpose</li>
+</ul>
+
+<p>Day patterns with two or more tours are reconstructed later by determining number of intermediate stops (for three or more tours only) and activity purpose. </p>
+
+<p>Overall, a person day pattern is generated using three sub-models (discrete choice multinomial logit models): </p>
+
+<ol>
+<li>Generalized day pattern model</li>
+<li>Intermediate stop number choice model</li>
+<li>Intermediate stop purpose choice model</li>
+</ol>
+
+<h4 id="generalizeddaypatternmodel">Generalized Day Pattern Model</h4>
+
+<p>First, this model selects a generalized day pattern alternative from the reduced choice set. An alternative is selected based on:</p>
+
+<ul>
+<li>Activity attributes (number and purpose of activities; sequence of tours and/or activities; number and purpose of tours; number, purpose, and presence/absence of intermediate stops)</li>
+<li>Traveler attributes (person – age, and gender; household – household size, number of workers, auto ownership, income, and presence of young children)</li>
+<li>Transport attribute (home to work distance, and destination choice logsum)</li>
+</ul>
+
+<h4 id="intermediatestopnumberchoicemodel">Intermediate Stop Number Choice Model</h4>
+
+<p>The generalized day patterns with three or more tours from the previous model are assigned with the number of intermediate stops in this model. The choice set of stops consists of four alternatives: no stops, inbound, outbound, and both.
+The choice model is applied by tour purpose and the number of stops are determined based on: </p>
+
+<ul>
+<li>Day pattern composition (i.e. number of tours, presence of tours by purpose)</li>
+<li>Person type (i.e. worker, presence of children)</li>
+<li>Household variables (i.e. auto ownership, income)</li>
+</ul>
+
+<h4 id="intermediatestoppurposechoicemodel">Intermediate Stop Purpose Choice Model</h4>
+
+<p>This model assigns an activity purpose to intermediate stops in each tour on the day patterns with two and more tours. The choice set of activity purpose consists of three alternatives: shop, recreation, and other. </p>
+
+<p>An intermediate stop purpose is selected based on:</p>
+
+<ul>
+<li>Person type</li>
+<li>Tour purpose</li>
+<li>Tour position (first, middle, or last)</li>
+<li>Stop position (inbound or outbound)</li>
+<li>Day pattern composition (2 tours or 3+ tours)</li>
+</ul>
+
+<h3 id="tourschedulingmodel">Tour Scheduling Model</h3>
+
+<p>After determining a generalized day pattern, this model calculates simultaneously departure-from-home time and arrival-back-home time for all home-based tours in the pattern. The departure and arrival times are selected in a time of day resolution of one hour with 11:00 PM – 5:00 AM period as a single choice. The choice set consists of 190 possible schedules (19 departure and 19 arrival hours) satisfying a constraint that the arrival time is always greater or equal to the departure time.
+A time window (choice) availability is determined using tour purpose hierarchy and day-pattern sequence. The model first schedules work and school tours, followed by shop tours, then recreational tours, and finishing with other tours.</p>
+
+<p>A tour schedule is determined based on:</p>
+
+<ul>
+<li>Tour and day pattern</li>
+<li>Traveler attributes</li>
+<li>Transport attributes (i.e. mode choice logsum for work)</li>
+</ul>
+
+<h3 id="primarytourdestinationchoicemodel">Primary Tour Destination Choice Model</h3>
+
+<p>This model selects the location of the primary destination of a tour (non-work tours and work-based tours). The choice set of destinations consists of all alpha-zones in the model system that are within 50 miles of home or work location. </p>
+
+<p>The choice model is a discrete choice multinomial logit model and is applied by tour purpose. A tour destination is selected based on:</p>
+
+<ul>
+<li>Travel distance</li>
+<li>Model choice logsum</li>
+<li>Employment by type</li>
+</ul>
+
+<h3 id="tourprimarymodechoicemodel">Tour Primary Mode Choice Model</h3>
+
+<p>This model determines a primary travel mode to the entire tour. Available tour mode choice alternatives are:</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Tour Mode</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">Auto Driver</td>
+	<td style="text-align:left;">Any trip on tour is auto driver, no trips are school bus</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Auto Passenger</td>
+	<td style="text-align:left;">All trips on tour are passenger or non-motorized (including school bus for school tours)</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Passenger–Transit</td>
+	<td style="text-align:left;">Any trip outbound is auto passenger and any trip inbound is walk transit</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Transit–Passenger</td>
+	<td style="text-align:left;">Any trip outbound is walk transit and any trip inbound is auto passenger</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Walk</td>
+	<td style="text-align:left;">Only walk trips on tour</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Bike</td>
+	<td style="text-align:left;">Bike trips on tour, no motorized trips</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Walk Access Transit</td>
+	<td style="text-align:left;">Walk transit trip on tour, no drive transit trips on tour. Includes tours with passenger and transit on same half tour</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Drive Access Transit</td>
+	<td style="text-align:left;">Any trip on tour is drive transit</td>
+</tr>
+</tbody>
+</table>
+<p>The mode choice model is a discrete choice nested logit model and is applied by tour purpose and auto sufficiency. The nesting of the alternatives is as below:</p>
+
+<p>[[images/SDT_ModeChoiceNesting.png]]</p>
+
+<p>For a given tour purpose and auto sufficiency, a tour mode is selected based on:</p>
+
+<ul>
+<li>Level-of-service of the mode (in-vehicle time, cost, wait time, access time)</li>
+<li>Tour pattern (number of stops)</li>
+<li>Traveler attributes (household size, income)</li>
+</ul>
+
+<h3 id="intermediatestoplocationmodel">Intermediate Stop Location Model</h3>
+
+<p>This model selects an alpha zone location for each intermediate stop on a tour. The choice set is defined by model accessibility. An intermediate stop located farther away from home and the primary destination are discouraged as the amount of out-of-direction travel is the additional travel time required to reach the intermediate stops using the tour’s primary mode. For transit tours, zones that are not reachable by transit are not considered as alternatives for stops.</p>
+
+<p>The stop location model is a discrete choice multinomial logit model and is applied by tour purpose. An intermediate stop location is determined based on:</p>
+
+<ul>
+<li>Origin and primary destination of the tour</li>
+<li>Tour mode</li>
+<li>Characteristics of each alternative alpha zone location for the stop</li>
+</ul>
+
+<h3 id="intermediatestopdurationmodel">Intermediate Stop Duration Model</h3>
+
+<p>This model predicts the duration of intermediate stops on tours. The choice set includes a total of 12 possible activity duration of 1-hour resolution. The choice set is constrained by the total tour duration.</p>
+
+<p>The intermediate stop duration model is a discrete choice multinomial logit model and is applied by tour purpose. A stop duration is determined based on:</p>
+
+<ul>
+<li>Daily activity pattern (number of tours, tour schedule, number of stops)</li>
+<li>Traveler attribute (worker)</li>
+<li>Stop attribute (inbound or outbound, deviation distance)</li>
+</ul>
+
+<h3 id="work-basedactivitydurationmodel">Work-Based Activity Duration Model</h3>
+
+<p>This model selects the duration of the three activities that comprise a work-based sub-tour:</p>
+
+<ul>
+<li>First at-work activity</li>
+<li>Primary activity</li>
+<li>Last at-work activity</li>
+</ul>
+
+<p>The activity durations are determined by calculating:</p>
+
+<ul>
+<li>Proportion of the total tour duration spent at the primary activity</li>
+<li>Proportion of the total work activity spent at the first at-work activity.</li>
+</ul>
+
+<p>Given that the duration of the tour and intermediate stop durations are available from the previous models, the primary and first at-work durations are calculated using the above proportions (from observed data – Oregon Home Interview Survey).</p>
+
+<p>The duration of the primary activity is constrained by the total duration of the tour and the duration of the first at-work activity duration is constrained by the total duration of the work activity.</p>
+
+<h3 id="tripmodechoicemodel">Trip Mode Choice Model</h3>
+
+<p>This model predicts mode for each trips on a tour. Available trip mode alternatives are:</p>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Trip Mode</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">Drive-Alone</td>
+	<td style="text-align:left;">Single-occupant auto</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Shared-Ride 2</td>
+	<td style="text-align:left;">2 person occupant auto</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Shared-Ride 3+</td>
+	<td style="text-align:left;">3+ person occupant auto</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Walk</td>
+	<td style="text-align:left;">Walk</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Bicycle</td>
+	<td style="text-align:left;">Bicycle</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Walk-Transit</td>
+	<td style="text-align:left;">Walk-Access Transit</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Drive-Transit</td>
+	<td style="text-align:left;">Auto-Access Transit</td>
+</tr>
+<tr>
+	<td style="text-align:left;">School bus</td>
+	<td style="text-align:left;">School bus (not assigned to the network)</td>
+</tr>
+</tbody>
+</table>
+<p>The trip mode selection is constrained by tour mode, as below.</p>
+
+<p>[[images/TripModeAvailability.png]]</p>
+
+<p>If the tour mode is auto driver, the available trip mode choices are: drive-alone, shared ride 2 and shred ride 3+. If the tour mode is auto passenger, the available trip mode choices are: shared ride 2, shared ride 3 and walk. If the tour mode is walk, all trips on the tour are walk trips. And so on.</p>
+
+<h2 id="long-distancetravelldt">Long-Distance Travel (LDT)</h2>
+
+<h3 id="binarychoicemodel">Binary Choice Model</h3>
+
+<p>This model predicts the probability of travelers to engage in long-distance travel. As long-distance travel is generally planned on time scale longer than one day, the LDT tours are generated over a two-week period. The model predicts the presence (not the quantity) of long-distance travel for each of the following three purposes:</p>
+
+<h4 id="ldtpurposes">LDT Purposes</h4>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Purpose</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">Household</td>
+	<td style="text-align:left;">Travel in which entire household participates</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Work-related</td>
+	<td style="text-align:left;">Individual business travel</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Other</td>
+	<td style="text-align:left;">Individual travel for non-work purposes</td>
+</tr>
+</tbody>
+</table>
+<p>An individual can have presence of long-distance travel for multiple purposes occurring during the two-week time window.
+The presence of long-distance travel is determined based on:</p>
+
+<ul>
+<li>Household attributes (size, income, workers, autos, presence of students, single family home)</li>
+<li>Person attributes (worker occupation, student, sex, age)</li>
+<li>Accessibility (destination choice logsum)</li>
+</ul>
+
+<h3 id="daypatternchoicemodel">Day Pattern Choice Model</h3>
+
+<p>Given the presence of travel (<a href="https://github.com/tlumip/tlumip/wiki/PT#binary-choice-model">LDT Binary Choice Model</a>), the LDT Day Pattern Choice Model determines the type of travel on the simulation day. A day pattern is identified from the five possible travel patterns as below:</p>
+
+<h4 id="ldtdaypatterns">LDT Day Patterns</h4>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Pattern</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">Complete Tour</td>
+	<td style="text-align:left;">Entire tour is complete on the simulation day</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Begin Tour</td>
+	<td style="text-align:left;">Tour departs on the simulation day</td>
+</tr>
+<tr>
+	<td style="text-align:left;">End Tour</td>
+	<td style="text-align:left;">Tour returns on the simulation day</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Away</td>
+	<td style="text-align:left;">Person is out-of-town on the simulation day</td>
+</tr>
+<tr>
+	<td style="text-align:left;">No Tour</td>
+	<td style="text-align:left;">Travel occurs on a different day</td>
+</tr>
+</tbody>
+</table>
+<p>The LDT model predicts behavior on a typical weekday, Monday through Thursday and as more than one long-distance tours on a single day are rare, the model does not allow multiple long-distance tours on the simulation day.</p>
+
+<h3 id="schedulingmodel">Scheduling Model</h3>
+
+<p>This model schedules long-distance tours to a time-of-day with one-hour resolution. “Begin Tour” are assigned departure time, “End Tour” are assigned arrival time, and “Complete Tour” are assigned both departure and arrival times.
+The model determines a schedule using a constant-only logit model, with constants on departure time, arrival time, and duration.</p>
+
+<h3 id="internal-externalchoicemodel">Internal-External Choice Model</h3>
+
+<p>This model predicts a binary choice of whether a tour will have a destination within the model area or beyond the bounds of the model area.</p>
+
+<p>The binary choice model is applied by tour purpose. External destinations are predicted based on:</p>
+
+<ul>
+<li>Household income</li>
+<li>Person attributes (occupation, worker binary, age)</li>
+<li>Complete travel in one day</li>
+<li>Auto travel time to external station</li>
+</ul>
+
+<h3 id="destinationchoicemodel">Destination Choice Model</h3>
+
+<p>This model selects a destination zone for a long-distance tour. The destination choice models are applied separately for internal and external destinations.</p>
+
+<p>An internal destination is determined using a logit model and the choice is based on:</p>
+
+<ul>
+<li>Mode choice logsum</li>
+<li>Auto travel time (if complete travel in one day)</li>
+<li>Zone attributes (total households, total employment, hotel employment, higher education, government employment, employment in worker’s own industry)</li>
+<li>Distance</li>
+</ul>
+
+<p>Due to unavailability of a national network and extensive external zones in the SWIM model, the external destination tours are assigned to external stations at the edge of the model area. An external station is selected using a simple logit destination choice model and the choice is based on:</p>
+
+<ul>
+<li>Highway travel time</li>
+<li>Total traffic volume at the external station</li>
+</ul>
+
+<h3 id="modechoicemodel">Mode Choice Model</h3>
+
+<p>This model assigns a mode to long-distance trips. The mode choice models are applied by long-distance tour purpose (see <a href="https://github.com/tlumip/tlumip/wiki/PT#binary-choice-model">LDT Binary Choice Model</a>) and include four alternatives in the base year and two optional future year transit options, as below.</p>
+
+<p>[[images/LDT_ModeChoiceNesting.png]]</p>
+
+<p>Mode for an internal long-distance trip is determined using a nested logit model and the choice is based on:</p>
+
+<ul>
+<li>In-vehicle time</li>
+<li>Access time</li>
+<li>Wait time</li>
+<li>Service frequency (Air)</li>
+<li>Travel cost by household income segment</li>
+</ul>
+
+<p>External long-distance trips are applied with a simplified model choice model which applies fixed mode splits (Derived from ATS data) with increase in Air mode share as a function of distance and household income. </p>
+
+<h1 id="runningpt">Running PT</h1>
+
+<p>To run the PT module, the user needs to perform two steps:</p>
+
+<ol>
+<li>Set up PT</li>
+<li>Run PT</li>
+</ol>
+
+<h2 id="setuppt">Set up PT</h2>
+
+<p>The PT module is set up through the tSteps.csv (under “/[scenario_name]/model/config”) file by turning on the “PT” property in the desired year.</p>
+
+<p>To enable the property, edit the tsteps.csv file to contain a ‘1’ in the PT column for each year where the user would like to run the PT. For example, following setup runs PT in the year 20 and year 23. The <a href="https://github.com/tlumip/tlumip/wiki/AA">AA</a>, <a href="https://github.com/tlumip/tlumip/wiki/SPG">SPG2</a>, and <a href="https://github.com/tlumip/tlumip/wiki/Traffic-Assignment">TA</a> &amp; <a href="https://github.com/tlumip/tlumip/wiki/Transit-Assignment">TR</a> (in a previous year) need to be run before running the PT in each year.</p>
+
+<figure>
+<img src="images/tsteps_pt.png" alt="Example tsteps.csv file" />
+<figcaption>Example tsteps.csv file</figcaption></figure>
+
+
+
+<h2 id="runpt">Run PT</h2>
+
+<p>To run the PT module, first run the “/[scenario name]/build_run.bat” script. The script creates all of the necessary output folders and configuration files, as well as the batch files “/[scenario name]/run_model.bat” and “/[scenario name]/run_model_python.bat”.</p>
+
+<p>Next, run the “run_model.bat” to start a model run. Running either of the two batch files will start the model run. Both batch files have identical functionality, only one is purely in batch form and the other runs through a Python layer. The reason both exist is that the former is simpler, but the latter may be needed if certain use cases arise in the future.</p>
+
+<h1 id="inputs">Inputs</h1>
+
+<p>Inputs to the PT module can be found in “scenario_name/inputs/glabalTemplate.properties”. Lists of model settings and input files to each PT component are provided below.</p>
+
+<h2 id="short-distancetravelsdt">Short-Distance Travel (SDT)</h2>
+
+<h3 id="modelsettings">Model Settings</h3>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Parameter</th>
+	<th style="text-align:left;">Value</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">pt.sample.rate</td>
+	<td style="text-align:left;">2</td>
+	<td style="text-align:left;">Household sample rate (1 in x)</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.walk.mph</td>
+	<td style="text-align:left;">3.0</td>
+	<td style="text-align:left;">Walk speed (mph)</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.bike.mph</td>
+	<td style="text-align:left;">12.0</td>
+	<td style="text-align:left;">Bike speed (mph)</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.drive.transit.mph</td>
+	<td style="text-align:left;">25.0</td>
+	<td style="text-align:left;">Drive to transit speed (mph)</td>
+</tr>
+<tr>
+	<td style="text-align:left;">auto.operating.cost</td>
+	<td style="text-align:left;">0.12</td>
+	<td style="text-align:left;">Auto operating cost ($/mile)</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.first.wait.segment</td>
+	<td style="text-align:left;">60</td>
+	<td style="text-align:left;">minutes at which to segment wait time</td>
+</tr>
+<tr>
+	<td style="text-align:left;">pt.low.max.income</td>
+	<td style="text-align:left;">37408</td>
+	<td style="text-align:left;">Maximum income of low income category</td>
+</tr>
+<tr>
+	<td style="text-align:left;">pt.med.high.max.income</td>
+	<td style="text-align:left;">74814</td>
+	<td style="text-align:left;">Maximum income of high income category</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.non.work.parking.cost.factor</td>
+	<td style="text-align:left;">2.5</td>
+	<td style="text-align:left;">Non-work parking cost factor for tour mode choice logsum calculations</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.labor.flow.intrazonal.parameter</td>
+	<td style="text-align:left;">0.0</td>
+	<td style="text-align:left;">labor flow dispersion parameter and distance factors</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.labor.flow.dispersion.parameter</td>
+	<td style="text-align:left;">0.54</td>
+	<td style="text-align:left;">labor flow dispersion parameter</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.labor.flow.distance_0_5.parameter</td>
+	<td style="text-align:left;">0.0</td>
+	<td style="text-align:left;">labor flow distance (0 mile to 5 mile) factor</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.labor.flow.distance_5_15.parameter</td>
+	<td style="text-align:left;">0.0</td>
+	<td style="text-align:left;">labor flow distance (5 mile to 15 mile) factor</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.labor.flow.distance_15_30.parameter</td>
+	<td style="text-align:left;">0.0</td>
+	<td style="text-align:left;">labor flow distance (15 mile to 30 mile) factor</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.labor.flow.distance_30_50.parameter</td>
+	<td style="text-align:left;">0.0</td>
+	<td style="text-align:left;">labor flow distance (30 mile to 50 mile) factor</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.labor.flow.distance_50Plus.parameter</td>
+	<td style="text-align:left;">0.0</td>
+	<td style="text-align:left;">labor flow distance (&gt;50 mile) factor</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.auto.ownership.distance.parameter</td>
+	<td style="text-align:left;">&#8211;0.01835</td>
+	<td style="text-align:left;">Auto ownership distance parameter</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.auto.ownership.time.parameter</td>
+	<td style="text-align:left;">&#8211;0.025</td>
+	<td style="text-align:left;">Auto ownership time parameter</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.max.block.size</td>
+	<td style="text-align:left;">5000</td>
+	<td style="text-align:left;">size of household block sent to each worker (changes depending on pop. size)</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.start.hour</td>
+	<td style="text-align:left;">5</td>
+	<td style="text-align:left;">Start hour for simulation</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.end.hour</td>
+	<td style="text-align:left;">23</td>
+	<td style="text-align:left;">End hour for simulation</td>
+</tr>
+<tr>
+	<td style="text-align:left;">pt.car.peak.skims</td>
+	<td style="text-align:left;">pkautotime, pkautodist, pkautotoll</td>
+	<td style="text-align:left;">TA previous year car travel cost peak skims: time, distance, and toll</td>
+</tr>
+<tr>
+	<td style="text-align:left;">pt.car.offpeak.skims</td>
+	<td style="text-align:left;">opautotime, opautodist, opautotoll</td>
+	<td style="text-align:left;">TA previous year car travel cost off-peak skims: time, distance, and toll</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.wt.peak.names</td>
+	<td style="text-align:left;">Ivt, Fwt, Twt, Brd, Far, Awk, Xwk, Ewk, Ovt</td>
+	<td style="text-align:left;">TR previous year walk-to transit peak travel cost matrix names: Ivt - in-vehicle travel time (minutes); Fwt - first wait time (minutes); Twt - transfer wait time (minutes); Brd – boardings (persons); Far - fare ($); Awk - access walk &#8211; walk transit only; Xwk - transfer walk; Ewk - egress walk; Ovt – out-of vehicle time (minutes)</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.wt.peak.skims</td>
+	<td style="text-align:left;">pkwtivt, pkwtfwt, pkwttwt, pkwtbrd, pkwtfar, pkwtawk, pkwtxwk, pkwtewk, pkwltfovt</td>
+	<td style="text-align:left;">TR previous year -to transit peak travel cost matrices</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.wt.offpeak.names</td>
+	<td style="text-align:left;">Ivt, Fwt, Twt, Brd, Far, Awk, Xwk, Ewk, Ovt</td>
+	<td style="text-align:left;">TR previous year walk-to transit off-peak travel cost matrix names: Ivt - in-vehicle travel time (minutes); Fwt - first wait time (minutes); Twt - transfer wait time (minutes); Brd – boardings (persons); Far - fare ($); Awk - access walk &#8211; walk transit only; Xwk - transfer walk; Ewk - egress walk; Ovt – out-of vehicle time (minutes)</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdt.wt.offpeak.skims</td>
+	<td style="text-align:left;">opwtivt, opwtfwt, opwttwt, opwtbrd, opwtfar, opwtawk, opwtxwk, opwtewk, opwltfovt</td>
+	<td style="text-align:left;">TR previous year walk-to transit off-peak travel cost matrices</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inputfiles">Input Files</h3>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">File</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><strong>Inputs from Outputs ([scenario_name]/outputs)</strong></td>
+</tr>
+<tr>
+	<td style="text-align:left;">Employment.csv</td>
+	<td style="text-align:left;">AO alpha zone employment by industry</td>
+</tr>
+<tr>
+	<td style="text-align:left;">laborDollarProductionSum.csv</td>
+	<td style="text-align:left;">AA productions by alpha zone</td>
+</tr>
+<tr>
+	<td style="text-align:left;">laborDollarConsumptionSum.csv</td>
+	<td style="text-align:left;">AA consumptions by alpha zone</td>
+</tr>
+<tr>
+	<td style="text-align:left;">selling_<em>.zmx| AA labor flow beta matrices by SCGT group|
+|SynPopH.csv| SPG2 household data|
+|SynPopP.csv| SPG2 person data|
+|SynPop_Taz_Summary.csv| SPG2 population summary by alpha zone |
+|</em><em>Model Inputs ([scenario_name]/inputs/parameters)</em>*</td>
+</tr>
+<tr>
+	<td style="text-align:left;">AutoOwnershipParameters.csv</td>
+	<td style="text-align:left;">PT SDT parameters for Auto ownership model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">firstStopDestinationParameters.csv</td>
+	<td style="text-align:left;">PT SDT parameters for 1st stop destination choice</td>
+</tr>
+<tr>
+	<td style="text-align:left;">secondStopDestinationParameters.csv</td>
+	<td style="text-align:left;">PT SDT parameters for 2nd stop destination choice</td>
+</tr>
+<tr>
+	<td style="text-align:left;">intermediateStopChoiceParameters.csv</td>
+	<td style="text-align:left;">PT SDT parameters for intermediate stop choice model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">pctWorkBasedDuration.csv</td>
+	<td style="text-align:left;">PT SDT parameters for work based trip duration</td>
+</tr>
+<tr>
+	<td style="text-align:left;">patternAttributes.csv</td>
+	<td style="text-align:left;">PT SDT pattern attributes for pattern choice model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">patternParameters.csv</td>
+	<td style="text-align:left;">PT SDT parameters for pattern choice model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">stopdestinationparameters.csv</td>
+	<td style="text-align:left;">PT SDT parameters for Stop Destination Choice model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">stopDurationParameters.csv</td>
+	<td style="text-align:left;">PT SDT parameters for Stop Duration Choice model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">stopPurpose2tParameters.csv</td>
+	<td style="text-align:left;">PT SDT parameters for Stop Purpose Choice model&#8211;2t</td>
+</tr>
+<tr>
+	<td style="text-align:left;">stopPurpose3ptParameters.csv</td>
+	<td style="text-align:left;">PT SDT parameters for Stop Purpose Choice model&#8211;3pt</td>
+</tr>
+<tr>
+	<td style="text-align:left;">tourDestinationParameters.csv</td>
+	<td style="text-align:left;">PT SDT parameters for Tour Destination Choice model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">tourmodeparameters.csv</td>
+	<td style="text-align:left;">PT SDT parameters for Tour Mode Choice model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">tourScheduleParameters.csv</td>
+	<td style="text-align:left;">PT SDT parameters for Tour Schedule model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">tripModeParameters.csv</td>
+	<td style="text-align:left;">PT SDT parameters for trip mode choice model</td>
+</tr>
+</tbody>
+</table>
+<h2 id="long-distancetravelldt">Long-Distance Travel (LDT)</h2>
+
+<h3 id="modelsettings">Model Settings</h3>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">Parameter</th>
+	<th style="text-align:left;">Value</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">pt.sample.rate</td>
+	<td style="text-align:left;">2</td>
+	<td style="text-align:left;">Household sample rate (1 in x)</td>
+</tr>
+<tr>
+	<td style="text-align:left;">ldt.threshold.distance.in.miles</td>
+	<td style="text-align:left;">50.0</td>
+	<td style="text-align:left;">distance at which travel becomes long-distance</td>
+</tr>
+<tr>
+	<td style="text-align:left;">ldt.rental.car.cost.cents.per.day</td>
+	<td style="text-align:left;">71.6042234</td>
+	<td style="text-align:left;">cost to rent a car, in dollars (cents in title is legacy)</td>
+</tr>
+<tr>
+	<td style="text-align:left;">ldt.taxi.rate.per.minute.in.cents</td>
+	<td style="text-align:left;">2.1481267</td>
+	<td style="text-align:left;">cost of a taxi, in dollars per minute (cents in title is legacy)</td>
+</tr>
+<tr>
+	<td style="text-align:left;">ldt.airport.parking.cost.in.cents</td>
+	<td style="text-align:left;">16.3666796</td>
+	<td style="text-align:left;">cost to park at the airport, in dollars per day (cents in title is legacy)</td>
+</tr>
+<tr>
+	<td style="text-align:left;">ldt.average.duration.multi-day.trip.by.purpose</td>
+	<td style="text-align:left;">2.4,4.6,2.6</td>
+	<td style="text-align:left;">average duration of a multi-day trip, in days, by purpose</td>
+</tr>
+<tr>
+	<td style="text-align:left;">ldt.average.auto.occupancy.by.purpose</td>
+	<td style="text-align:left;">2.81, 1.22, 1.91</td>
+	<td style="text-align:left;">average auto occupancy, by purpose</td>
+</tr>
+<tr>
+	<td style="text-align:left;">ldt.airport.zones</td>
+	<td style="text-align:left;">904, 1549, 1734, 2874, 3055, 2130, 2905</td>
+	<td style="text-align:left;">Taz IDs with major airports</td>
+</tr>
+<tr>
+	<td style="text-align:left;">pt.air.peak.skims</td>
+	<td style="text-align:left;">pkdairivt, pkdairfar, pkdairfwt, pkdairdrv</td>
+	<td style="text-align:left;">Air mode peak travel cost matrices</td>
+</tr>
+<tr>
+	<td style="text-align:left;">pt.air.offpeak.skims</td>
+	<td style="text-align:left;">opdairivt, opdairfar, opdairfwt, opdairdrv</td>
+	<td style="text-align:left;">Air mode off-peak travel cost matrices</td>
+</tr>
+<tr>
+	<td style="text-align:left;">pt.icwt.peak.skims</td>
+	<td style="text-align:left;">pkwicrivt, pkwicrfar, pkwicrfwt, pkwicrtwt, pkwicrawk, pkwicrxwk, pkwicrewk</td>
+	<td style="text-align:left;">Intercity walk to transit peak travel cost matrices</td>
+</tr>
+<tr>
+	<td style="text-align:left;">pt.icwt.offpeak.skims</td>
+	<td style="text-align:left;">opwicrivt, opwicrfar, opwicrfwt, opwicrtwt, opwicrawk, opwicrxwk, opwicrewk</td>
+	<td style="text-align:left;">Intercity walk to transit off-peak travel cost matrices</td>
+</tr>
+</tbody>
+</table>
+<h3 id="inputfiles">Input Files</h3>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">File</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;"><strong>Model Inputs ([scenario_name]/inputs/parameters)</strong></td>
+</tr>
+<tr>
+	<td style="text-align:left;">LDExternalDestinationChoiceParameters.csv</td>
+	<td style="text-align:left;">PT LDT frequencies for External Destination choice model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">LDExternalModeShare.csv</td>
+	<td style="text-align:left;">PT LDT parameters for External Mode choice model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">LDInternalDestinationChoiceParameters.csv</td>
+	<td style="text-align:left;">PT LDT parameters for Internal Destination choice model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">LDInternalExternalParameters.csv</td>
+	<td style="text-align:left;">PT LDT parameters for Internal External choice model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">LDInternalModeChoiceParameters.csv</td>
+	<td style="text-align:left;">PT LDT parameters for Internal Mode choice model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">LDPatternModelFrequencies.csv</td>
+	<td style="text-align:left;">PT LDT frequencies for Pattern model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">LDTourBinaryChoiceParameters.csv</td>
+	<td style="text-align:left;">PT LDT parameters for binary travel choice model (LDT vs. SDT)</td>
+</tr>
+<tr>
+	<td style="text-align:left;">LDTourScheduleFrequencies.csv</td>
+	<td style="text-align:left;">PT LDT frequencies for Tour Schedule model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">LDTourScheduleParameters.csv</td>
+	<td style="text-align:left;">PT LDT parameters for Tour Schedule model</td>
+</tr>
+<tr>
+	<td style="text-align:left;">ExternalStationVolumes.csv</td>
+	<td style="text-align:left;">Volumes at external stations</td>
+</tr>
+</tbody>
+</table>
+<h1 id="outputs">Outputs</h1>
+
+<p>Outputs from the PT module can be found in “scenario_name/inputs/glabalTemplate.properties”. The outputs are stored in “scenario_name]/outputs”. A list of outputs files from each PT component is provided below.</p>
+
+<h2 id="short-distancetravelsdtoutputfiles">Short-Distance Travel (SDT) Output Files</h2>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">File</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">Trips_SDTPerson.csv</td>
+	<td style="text-align:left;">PT SDT Person Trips and attributes</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Tours_SDT.csv</td>
+	<td style="text-align:left;">PT SDT Person Tours and attributes</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Patterns_SDT.csv</td>
+	<td style="text-align:left;">PT SDT Activity patterns and attributes</td>
+</tr>
+<tr>
+	<td style="text-align:left;">sdtTODTrips.csv</td>
+	<td style="text-align:left;">Table listing SDT VMT by trip start time period</td>
+</tr>
+<tr>
+	<td style="text-align:left;">householdData.csv</td>
+	<td style="text-align:left;">PT summary of household SynPopH data</td>
+</tr>
+<tr>
+	<td style="text-align:left;">personData.csv</td>
+	<td style="text-align:left;">PT summary of person SynPopP data</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Employment.csv</td>
+	<td style="text-align:left;">PT SDT Alpha zone employment by industry summary</td>
+</tr>
+<tr>
+	<td style="text-align:left;">workPlaceLocations.csv</td>
+	<td style="text-align:left;">In the properties file but couldn’t location in outputs folder</td>
+</tr>
+<tr>
+	<td style="text-align:left;">dcLogsums.csv</td>
+	<td style="text-align:left;">PT SDT destination choice logsums between Alpha Zones for market segment (purpose, <a href="https://github.com/tlumip/tlumip/wiki/PT#household-market-segment">HHincome, auto sufficiency</a>)</td>
+</tr>
+<tr>
+	<td style="text-align:left;"><em>mcls.zmx| PT SDT mode choice logsums between Alpha Zones for market segment (purpose, <a href="https://github.com/tlumip/tlumip/wiki/PT#household-market-segment">HHincome, auto sufficiency</a>)|
+|</em>mcls_beta.zmx</td>
+	<td style="text-align:left;">PT SDT mode choice logsums between Beta Zones for market segment (purpose, <a href="https://github.com/tlumip/tlumip/wiki/PT#household-market-segment">HHincome, auto sufficiency</a>): b4, b5, b8, c4, o4, s4, w1, w4, w7, w8</td>
+</tr>
+</tbody>
+</table>
+<h2 id="long-distancetravelldtoutputfiles">Long-Distance Travel (LDT) Output Files</h2>
+
+<table>
+<colgroup>
+<col style="text-align:left;"/>
+<col style="text-align:left;"/>
+</colgroup>
+
+<thead>
+<tr>
+	<th style="text-align:left;">File</th>
+	<th style="text-align:left;">Description</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+	<td style="text-align:left;">Tours_LDT.csv</td>
+	<td style="text-align:left;">PT LDT Person Tours and attributes</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Trips_LDTPerson.csv</td>
+	<td style="text-align:left;">PT LDT Person Trips by mode</td>
+</tr>
+<tr>
+	<td style="text-align:left;">Trips_LDTVehicle.csv</td>
+	<td style="text-align:left;">PT LDT Vehicle Trips and attributes</td>
+</tr>
+</tbody>
+</table>
+
