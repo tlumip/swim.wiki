@@ -1,4 +1,18 @@
-﻿## 2024
+﻿## 2025
+
+#### Urban Model External Flow Information Provided (2025)
+
+  - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
+  - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
+  - Outcome: In 2025 SWIM helped provide this information for; LCOG. 
+
+#### Trip Table Exports Provided for EV Charging Analysis (2025)
+
+  - Purpose: Electrotempo requested to use SWIM data to analyze EV driver travel behavior and calculate EV charging energy demand. The analysis was envisioned to support charging infrastructure planning in Oregon.   
+  - Analysis Approach: The trip tables and zone boundary layers were provided so that Electrotempo could map and understand flows/behavior across Oregon and where the highest use charging areas or current charging gaps might be.
+  - Outcome: 2025 SWIM trip tables (person and truck) were provided along with zone boundaries.
+
+## 2024
 
 #### Urban Model External Flow Information Provided (2024)
 
