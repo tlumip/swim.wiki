@@ -26,7 +26,7 @@ Almost all of the required highway network edits can be done on links.
     8. `METER_OP` - Zero by default, all locations with Off-Peak ramp metering will have this value subtracted from the CAP_PER_HR for the OP time period
     8. `METER_PM` - Zero by default, all locations with PM Peak ramp metering will have this value subtracted from the CAP_PER_HR for the PM time period
     9. `TypeNo` - link VDF code [(see below)](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#vdfs).  Also TypeNo references the max speed by mode from the link types table.
-    9. `IMP_Penalty` - a value of 0 - 0.3.  This value is added to an impedance multiplier in the vdf.  Trucks are impacted at either 0, 0.1, 0.2, or 0.3 extra impedance based on FC (although this is hand coded).  See the discussion [here](Truck-Assignment-Record-of-Discussion#specific-route-weighting-factors-to-consider-scott-smith-volpe) for more details.    
+    9. `IMP_Penalty` - a value of 0 - 0.3, this value is updated automatically by the model run based on the Plan No (FC) attribution.  This value is added to an impedance multiplier in the vdf.  Trucks are impacted at either 0, 0.1, 0.2, or 0.3 extra impedance based on FC (although this is hand coded).  See the discussion [here](Truck-Assignment-Record-of-Discussion#specific-route-weighting-factors-to-consider-scott-smith-volpe) for more details.    
     10. `LRS` - (Linear Referencing System) needs to be considered whenever link edits / additions are made.  If there is no LRS number for the link being edited, this field and the MP, and HWY fields below can be ignored. 
     11. `MIN_MP` - Represents the minimum mile point for the link.  This would typically be considered the "BEG_MP", but it's referred to as min just to clarify that this field is always the minimum value regardless of the direction of travel.
     12. `MAX_MP` - Represents the maximum mile point for the link.  This would typically be considered the "END_MP", but it's referred to as max just to clarify that this field is always the maximum value regardless of the direction of travel.
@@ -142,7 +142,9 @@ The SWIM repository has 58 alpha level skims in the [`t19 folder`](https://githu
 | 20-29 | Max speed for Trucks = 65 mph, East side of the Cascades - Interstates | 
 | 30-39 | Max speed for Trucks = 70 mph, ID and NV - Interstates |  
 
-#### Temp notes for Metro truck penalty
+#### Metro truck Penalty Implementation
+
+**As of March 2025, this treatment is only on links in the Metro area, but it can be applied broader.**
 
 Travel the link twice for trucks.
 For links where tkpth = 1:
