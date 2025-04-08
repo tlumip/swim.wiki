@@ -32,7 +32,7 @@ persons.
 -   Expand Households
 
 Details on PopulationSim software can be found here
-<https://rsginc.github.io/populationsim/index.html>. Further details on the previous Population Synthesizer used in SWIM (SPG) can be reviewed on the retired [SPG](SPG) wiki page.  Although it should be noted that the SPG wiki page was never fully populated or described in a meaningful way. 
+<https://activitysim.github.io/populationsim/>. Further details on the previous Population Synthesizer used in SWIM (SPG) can be reviewed on the retired [SPG](SPG) wiki page.  Although it should be noted that the SPG wiki page was never fully populated or described in a meaningful way. 
 
 # Implementation
 
