@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2025 SWIM helped provide this information for; LCOG, Metro. 
 
+#### Through Trip Analysis for Harrisburg (2025)
+
+  - Purpose: A project team conducting work for the City of Harrisburg had already acquired current and future traffic information for OR99E through the city of Harrisburg from ODOT's published Future Volume Table (FVT).  Beyond just future roadway volumes, the project team was also hoping to understand how much traffic passes through Harrisburg versus has a stop (end point) in Harrisburg.  SWIM trends for that region were requested.
+  - Analysis Approach: A select link analysis was performed for [OR99E through the town of Harrisburg](https://maps.app.goo.gl/8LtGkPu8A9oxRfs39) to understand the trip profile for that highway.  Additionally the complete SWIM trip tables for 2025 were reviewed to pull out all trips that; a) are generated from Harrisburg residence; or b) have a trip end in Harrisburg. 
+  - Outcome: The analysis found that roughly 50% of trips moving through the city of Harrisburg have an end point (origin or destination) in the City.  About 50% just pass through without stopping.  Further the analysis found that the large majority of trips that have business in Harrisburg are coming from (or going to) the nearby cities to the South (either Junction City or the Eugene area).  This makes sense as the locations to the south (SW) are much closer then any locations North or East. 
+
 #### Trip Table Exports Provided for EV Charging Analysis (2025)
 
   - Purpose: Electrotempo requested to use SWIM data to analyze EV driver travel behavior and calculate EV charging energy demand. The analysis was envisioned to support charging infrastructure planning in Oregon.   
