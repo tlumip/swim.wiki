@@ -12,6 +12,12 @@
   - Analysis Approach: A select link analysis was performed for [OR99E through the town of Harrisburg](https://maps.app.goo.gl/8LtGkPu8A9oxRfs39) to understand the trip profile for that highway.  Additionally the complete SWIM trip tables for 2025 were reviewed to pull out all trips that; a) are generated from Harrisburg residence; or b) have a trip end in Harrisburg. 
   - Outcome: The analysis found that roughly 50% of trips moving through the city of Harrisburg have an end point (origin or destination) in the City.  About 50% just pass through without stopping.  Further the analysis found that the large majority of trips that have business in Harrisburg are coming from (or going to) the nearby cities to the South (either Junction City or the Eugene area).  This makes sense as the locations to the south (SW) are much closer then any locations North or East. 
 
+#### Hermiston TSP (2025)
+
+  - Purpose: Hermiston was developing a TSP.  It was determined that SWIM growth rates would add helpful information, along with other sources of information to help develop the future year volume estimates for the city.
+  - Analysis Approach: The reference SWIM scenario existing and future year volumes were used to develop linear annual growth estimates for the main roads going through Monmouth.  SWIM trip tables were post-processed prior to providing to ensure that the trip tables aligned with official County level population and employment projections (published by [PRC](https://www.pdx.edu/population-research/population-forecasts) and [OED](https://www.qualityinfo.org/projections#1)).
+  - Outcome: The linear annual growth rates (post-processed to official land use projections) were calculated from SWIM were provided for use in the TSP.   
+
 #### Trip Table Exports Provided for EV Charging Analysis (2025)
 
   - Purpose: Electrotempo requested to use SWIM data to analyze EV driver travel behavior and calculate EV charging energy demand. The analysis was envisioned to support charging infrastructure planning in Oregon.   
