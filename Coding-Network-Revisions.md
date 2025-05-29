@@ -142,23 +142,28 @@ The SWIM repository has 58 alpha level skims in the [`t19 folder`](https://githu
 | 20-29 | Max speed for Trucks = 65 mph, East side of the Cascades - Interstates | 
 | 30-39 | Max speed for Trucks = 70 mph, ID and NV - Interstates |  
 
-#### Metro truck Penalty Implementation
+#### Truck Penalty Implementation
 
-**As of March 2025, this treatment is only on links in the Metro area, but it can be applied broader.**
-
-Travel the link twice for trucks.
+From the Metro implementation - Travel the link twice for trucks.
 For links where tkpth = 1:
 Trucks see an additional delay of 1 * free flow travel time on the link
 Total impedance = congested travel time + (1 * free flow travel time) + any truck toll time
+Metro's approach was implemented through max truck speeds as defined below.
 
 
 | Link Type        | VDF Field Code       | VDF Settings |  Truck Max Speed |
 |-------------------|-------------------|----------|------------|
 | 41   | 1 |     Conical(7,0.98)     | Max Truck speed 25mph (speed limit 50) |
 | 42   | 2 |     Conical(4,1.21)     | Max Truck speed 13mph (speed limit 20-25) |
+| 43   | 3 |     BPR (0.6,3.5,1)     | Max Truck speed 28mph (speed limit 55) |
+| 44   | 4 |     BPR (0.83,2.5,1.35) | Max Truck speed 13mph (speed limit 20-25) |
 | 51   | 1 |     Conical(7,0.98)     | Max Truck speed 28mph (speed limit 55) |
 | 52   | 2 |     Conical(4,1.21)     | Max Truck speed 18mph (speed limit 30-35) |
+| 53   | 3 |     BPR (0.6,3.5,1)     | Max Truck speed 30mph (speed limit 60) |
+| 54   | 4 |     BPR (0.83,2.5,1.35) | Max Truck speed 18mph (speed limit 30-35) |
 | 62   | 2 |     Conical(4,1.21)     | Max Truck speed 23mph (speed limit 40-45) |
+| 63   | 3 |     BPR (0.6,3.5,1)     | Max Truck speed 33mph (speed limit 65) |
+| 64   | 4 |     BPR (0.83,2.5,1.35) | Max Truck speed 25mph (speed limit 40-60) |
 
 
 Travel the link thrice for trucks.
@@ -171,9 +176,15 @@ Total impedance = congested travel time + (2 * free flow travel time) + any truc
 |-------------------|-------------------|----------|------------|
 | 71   | 1 |     Conical(7,0.98)     | Max Truck speed 17mph (speed limit 50) |
 | 72   | 2 |     Conical(4,1.21)     | Max Truck speed 8mph (speed limit 20-25) |
+| 73   | 3 |     BPR (0.6,3.5,1)     | Max Truck speed 18mph (speed limit 55) |
+| 74   | 4 |     BPR (0.83,2.5,1.35) | Max Truck speed 8mph (speed limit 20-25) |
 | 81   | 1 |     Conical(7,0.98)     | Max Truck speed 18mph (speed limit 55) |
 | 82   | 2 |     Conical(4,1.21)     | Max Truck speed 12mph (speed limit 30-35) |
+| 83   | 3 |     BPR (0.6,3.5,1)     | Max Truck speed 20mph (speed limit 60) |
+| 84   | 4 |     BPR (0.83,2.5,1.35) | Max Truck speed 12mph (speed limit 30-35) |
 | 92   | 2 |     Conical(4,1.21)     | Max Truck speed 15mph (speed limit 40-45) |
+| 93   | 3 |     BPR (0.6,3.5,1)     | Max Truck speed 22mph (speed limit 65) |
+| 94   | 4 |     BPR (0.83,2.5,1.35) | Max Truck speed 18mph (speed limit 40-60) |
 
 ## Functional Class
 
