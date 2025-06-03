@@ -6,6 +6,11 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2025 SWIM helped provide this information for; LCOG, Metro. 
 
+#### Center Street Bridge Detour User Cost Estimates (2025)
+ - Purpose: The purpose of this analysis was to provide estimated user costs associated 5 partial closure phases on OR22 at the Willamette bridge crossing in Salem, Oregon. 
+  - Analysis Approach: SWIM analysis was run to estimate the user cost of closure detours.
+  - Outcome: User (autos & trucks) detour costs per day and by hour for each of the 5 closure phases were provided. 
+
 #### Project Analysis US 101 Gold Beach (2025)
 
   - Purpose: ODOT-Region 3 was conducting project analysis along US101 in Gold Beach.  It was determined that SWIM growth rates could be used for US101, along with other sources of information to help develop the future year volume estimates for US 101 through Gold Beach.
