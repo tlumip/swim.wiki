@@ -11,6 +11,7 @@ This page briefly lists and describes the ["helper functions"](https://github.co
 * [check_SWIM_Skims.R](#check_swim_skimsr)
 * [VizBuild.R](#vizbuildr)
 * [zmx](#zmx)
+* [run_multiprocessor.bat](#run_multiprocessor.bat)
 
 ## VolumePull.R
 This script is designed to quickly pull and summarize volume information from "selectLinks.csv" files. Select Link files are used to pull trip tables and external model information from SWIM, and this function lets a user quickly evaluate the traffic conditions on those pre-identified links though time.  The script pulls, summarizes and plots:
@@ -119,3 +120,16 @@ This folder, [`zmx`](https://github.com/tlumip/tlumip/tree/master/root/scenario/
 
 The long term plan is to move SWIM from ZMX to OMX.  [OMX](https://github.com/osplanning/omx) is a more universal format (in the cases where the SWIM skims need to be analyzed in additional software like VISUM), and so it can be helpful to convert SWIM ZMX matrices to OMX format in some cases for additional analysis.
 
+## run_multiprocessor.bat
+The batch file automates the process of testing multiple core configurations for traffic and transit assignments. 
+The core functionality, assignment execution and performance logging, is handled by the python script [test_visum_multiprocessor.py](https://github.com/tlumip/swim/blob/83d1fe6dbdb8450a2d755d1785d5e7e05f2ee9c3/root/scenario/model/code/visum/test_visum_multiprocessor.py).
+The following settings within the batch script allow users to adjust core configuration before initiating diagnostic mode. 
+
+| Parameter  | Value | Description                                                     |
+|------------|-------|-----------------------------------------------------------------|
+| year       | t29   | Output directory used for running traffic and transit assignment |
+| min_core   | 10    | Minimum number of cores to test                                 |
+| max_core   | 20    | Maximum number of cores to test                                 |
+| inc_core   | 2     | Step size for incrementing core settings from minimum to maximum|
+
+Users can run the diagnostic mode by first confirming the settings in the batch script and then launching it by double-clicking the file.
