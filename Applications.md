@@ -4,7 +4,7 @@
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
-  - Outcome: In 2025 SWIM helped provide this information for; LCOG, Metro. 
+  - Outcome: In 2025 SWIM helped provide this information for; LCOG, Metro, Salem. 
 
 #### Center Street Bridge Detour User Cost Estimates (2025)
  - Purpose: The purpose of this analysis was to provide estimated user costs associated 5 partial closure phases on OR22 at the Willamette bridge crossing in Salem, Oregon. 
