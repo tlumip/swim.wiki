@@ -8,7 +8,7 @@ This section contains the following sub-sections:
 ## Creating a New Scenario
 
 To create a new model scenario
-(if making a new scenario from a prior run scenario, skip steps 1 and 3, Step 2 is copying the inputs, model folder, and outputs t18 and t19 from a reference starting point scenario that's already been):
+**(if making a new scenario from a prior run scenario, skip steps 1 and 3. Step 2 is copying the inputs, model folder, and outputs t18 and t19 from a reference starting point scenario that's already been)**:
 
   1. Pull recent changes from the git repository.
   2. Make a copy of the `scenario` folder, and name it something meaningful to the Scenario, for example `scenario_name`.
