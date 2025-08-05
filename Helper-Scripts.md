@@ -11,7 +11,7 @@ This page briefly lists and describes the ["helper functions"](https://github.co
 * [check_SWIM_Skims.R](#check_swim_skimsr)
 * [VizBuild.R](#vizbuildr)
 * [zmx](#zmx)
-* [run_multiprocessor.bat](#run_multiprocessor.bat)
+* [run_multiprocessor.bat](#run_multiprocessorbat)
 
 ## VolumePull.R
 This script is designed to quickly pull and summarize volume information from "selectLinks.csv" files. Select Link files are used to pull trip tables and external model information from SWIM, and this function lets a user quickly evaluate the traffic conditions on those pre-identified links though time.  The script pulls, summarizes and plots:
