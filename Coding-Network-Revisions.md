@@ -78,7 +78,7 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
 8. If making transit fare changes, update the [`inputs\t0\IntraCityTransitFares.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/t0/IntraCityTransitFares.csv) file. This file includes the district to district transit fares in year 2007 dollars and is used in conjunction with the Zone FARE district attribute to build a zone-to-zone fare matrix since fare is not skimmed from the network (see [Fares](https://github.com/tlumip/tlumip/wiki/Transit-Assignment#fares)).  
 9. If local transit LOS is expected to change significantly, update the [`inputs\parameters\losInfo.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/losInfo.csv) file.  This is the Local Transit Function (LTF) transit service area level-of-service definition file.
 
-## Populating Access Nodes 
+## Populating Stop Area Access Nodes 
 Over the years of editing the SWIM network, sometimes issues can break access to transit lines or sometimes transit line coding may not have been complete correctly.  A quick way to determine if there's a problem is to open a "Stop Area" list and review the "NodeNo" field.  If there are blanks, there is likely an access / connection issue.  Node access is very easy to update:
 
   - Right click on "Stop Areas" layer and select "Set access node..." 
