@@ -78,6 +78,15 @@ SWIM does not explicitly model the local bus system.  Only "premium" transit ser
 8. If making transit fare changes, update the [`inputs\t0\IntraCityTransitFares.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/t0/IntraCityTransitFares.csv) file. This file includes the district to district transit fares in year 2007 dollars and is used in conjunction with the Zone FARE district attribute to build a zone-to-zone fare matrix since fare is not skimmed from the network (see [Fares](https://github.com/tlumip/tlumip/wiki/Transit-Assignment#fares)).  
 9. If local transit LOS is expected to change significantly, update the [`inputs\parameters\losInfo.csv`](https://github.com/tlumip/tlumip/blob/master/root/scenario/inputs/parameters/losInfo.csv) file.  This is the Local Transit Function (LTF) transit service area level-of-service definition file.
 
+## Populating Access Nodes 
+Over the years of editing the SWIM network, sometimes issues can break access to transit lines or sometimes transit line coding may not have been complete correctly.  A quick way to determine if there's a problem is to open a "Stop Area" list and review the "NodeNo" field.  If there are blanks, there is likely an access / connection issue.  Node access is very easy to update:
+
+  - Right click on "Stop Areas" layer and select "Set access node..." 
+  - Keep the default options and click "OK". This should create access nodes to stop areas. 
+  - Save the version file. 
+
+This issue has crept into the SWIM network in the past and is good reviewing from time to time to ensure transit lines have correct access.
+
 # Zones
 When editing the zone system in SWIM, there are approximately ~200 zone fields that need to be updated at the time that zone boundaries are edited.  The [`zone fields`](https://github.com/tlumip/tlumip/wiki/Coding-Network-Revisions#zone-fields) are listed and described below.  When zone numbers are to be edited or added, they must conform to the zone number ranges in the following table:  
 
