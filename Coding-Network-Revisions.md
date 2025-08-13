@@ -157,7 +157,7 @@ From the Metro implementation - Travel the link twice for trucks.
 For links where tkpth = 1:
 Trucks see an additional delay of 1 * free flow travel time on the link
 Total impedance = congested travel time + (1 * free flow travel time) + any truck toll time
-Metro's approach was implemented through max truck speeds as defined below.
+Metro's approach was implemented through max truck speeds as defined below.  ODOT has been calculating slopes, links between 4-6% slope (a medium slope) are given this doubling of travel time.
 
 
 | Link Type        | VDF Field Code       | VDF Settings |  Truck Max Speed |
@@ -179,6 +179,7 @@ Travel the link thrice for trucks.
 For links where tkpth = 2:
 Trucks see an additional delay of 2 * free flow travel time on the link 
 Total impedance = congested travel time + (2 * free flow travel time) + any truck toll time
+ODOT has been calculating slopes, links greater than a 6% slope (a high slope) are given this tripling of travel time.
 
 
 | Link Type        | VDF Field Code       | VDF Settings |  Truck Max Speed |
