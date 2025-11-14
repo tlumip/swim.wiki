@@ -4,7 +4,13 @@
 
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
-  - Outcome: In 2025 SWIM helped provide this information for; LCOG, Metro, Salem. 
+  - Outcome: In 2025 SWIM helped provide this information for; LCOG, Metro, Salem.
+
+#### Providing Segment Growth Trends for FVT (2024)
+   
+  - Purpose: Every year TPAU produces the [Future Volume Table (FVT)](https://www.oregon.gov/odot/Planning/Documents/Future-Highway-Volume-Table.xlsx). Up to this point it has been based on historic count history. This request was to pull an additional piece of information to understanding potential growth on the State highway system in Oregon - using SWIM growth information as an additional piece of information along side historic count history.
+  - Analysis Approach: Link volumes were pulled for the entire system for base and future years (2025 and 2045). Linear growth rates were then calculated for each link from these two points. Then LRM and mile point linkages between the SWIM network and the state network were used to provide SWIM's growth trends for every state maintained link/segment.
+  - Outcome: Linear growth rates (calculated from 2025 to 2045) were pulled from SWIM and provided for all State Highways in Oregon. 
 
 #### Malheur County - Origin-Destination Pairs
 
