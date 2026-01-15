@@ -14,6 +14,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2025 SWIM helped provide this information for; Astoria, Bend, Coos Bay, Corvallis/Albany, LCOG, Metro, Salem.
 
+#### Providing Freight Flow Analysis for the Oregon Freight Plan (2025)
+
+  - Purpose: The ODOT Freight Unit was updating the Oregon Freight Plan (OFP). The SWIM request was to help update multiple figures and analysis from the past OFP analysis (see work in 2022 and 2010 below). 
+  - Analytical Approach: The request was to use the latest SWIM data and trends to provide the same tables and figures that were in the past OFP.  The latest SWIM scenario was used and the previously provided information was provided using that latest SWIM run. 
+  - Outcome: Updates to the requested tables and figures were provided.
+
 #### Providing Segment Growth Trends for FVT-2024 (2025)
    
   - Purpose: Every year TPAU produces the [Future Volume Table (FVT)](https://www.oregon.gov/odot/Planning/Documents/Future-Highway-Volume-Table.xlsx). Up to this point it has been based on historic count history. This request was to pull an additional piece of information to understanding potential growth on the State highway system in Oregon - using SWIM growth information as an additional piece of information along side historic count history.
