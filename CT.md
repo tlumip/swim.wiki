@@ -131,8 +131,11 @@ Updating to a more recent version of the FAF than included in the `swimctr` repo
 
 1. Download the FAF regional database (csv format) from the [FHWA FAF website](https://www.bts.gov/faf). The current model was implemented and validated using Version 5.4. 
 2. Unzip the downloaded FAF regional database to the `root/scenario/inputs/parameters/` folder.
-3. Copy the `tlumip/swimctr/data-raw/prebuild_faf_multiyear.rmd` script to the same folder and run it, replacing the input filename with that of the downloaded file from step 2. 
-4. Compress the resulting `prebuild_faf_multiyear.csv` file using the `xz` or similar compression utility. If `xz` is not used remember to update the `faf.flow.data` token described earlier to point to the correct filename (e.g., `prebuild_faf_multiyear.csv.7z`). 
+3. Copy the `tlumip/swimctr/data-raw/prebuild_faf_multiyear.rmd` script to the same folder, replacing the input filename with that of the downloaded file from step 2. 
+4. Update the file pointers in prebuild_faf_multiyear.rmd for 'data-raw/faf451_distances.csv' and 'data-raw/faf_through_equivalencies.csv'
+5. prebuild_faf_multiyear.rmd requires the following libraries to run; tidyverse, knitr, and kableExtra.  Ensure these packages are properly installed.
+6. Run prebuild_faf_multiyear.rmd, which generates `prebuild_faf_multiyear.csv`
+7. Compress the resulting `prebuild_faf_multiyear.csv` file using the `xz` or similar compression utility. If `xz` is not used remember to update the `faf.flow.data` token described earlier to point to the correct filename (e.g., `prebuild_faf_multiyear.csv.7z`). 
 
 The output from this procedure will be stored in the same folder. This will document the process and allow the user to quickly determine which FAF version currently in use. 
 
