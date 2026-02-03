@@ -129,7 +129,7 @@ The output of the CT model is a single truck tour segment (trip) file (Trips_CTT
 
 Updating to a more recent version of the FAF than included in the `swimctr` repository and subsequent model validation was formerly a significant undertaking. The updating process has been automated in a single RMarkdown script to streamline the process. The only user actions required to update FAF Version 5.x releases are:
 
-1. Download the FAF regional database from the [FHWA FAF website](https://www.bts.gov/faf). The current model was implemented and validated using Version 5.4. 
+1. Download the FAF regional database (csv format) from the [FHWA FAF website](https://www.bts.gov/faf). The current model was implemented and validated using Version 5.4. 
 2. Unzip the downloaded FAF regional database to the `root/scenario/inputs/parameters/` folder.
 3. Copy the `tlumip/swimctr/data-raw/prebuild_faf_multiyear.rmd` script to the same folder and run it, replacing the input filename with that of the downloaded file from step 2. 
 4. Compress the resulting `prebuild_faf_multiyear.csv` file using the `xz` or similar compression utility. If `xz` is not used remember to update the `faf.flow.data` token described earlier to point to the correct filename (e.g., `prebuild_faf_multiyear.csv.7z`). 
