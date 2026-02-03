@@ -133,8 +133,8 @@ Updating to a more recent version of the FAF than included in the `swimctr` repo
 2. Unzip the downloaded FAF regional database to the `root/scenario/inputs/parameters/` folder.
 3. Copy the `tlumip/swimctr/data-raw/prebuild_faf_multiyear.rmd` script to the same folder, replacing the input filename with that of the downloaded file from step 2. 
 4. Update the file pointers in prebuild_faf_multiyear.rmd for 'data-raw/faf451_distances.csv' and 'data-raw/faf_through_equivalencies.csv'
-5. prebuild_faf_multiyear.rmd requires the following libraries to run; tidyverse, knitr, and kableExtra.  Ensure these packages are properly installed.
-6. Run prebuild_faf_multiyear.rmd, which generates `prebuild_faf_multiyear.csv`
+5. prebuild_faf_multiyear.rmd requires the following libraries to run; tidyverse, knitr, kableExtra, and rmarkdown.  Ensure these packages are properly installed.
+6. Run prebuild_faf_multiyear.rmd, which generates `prebuild_faf_multiyear.csv`.  To run the markdown script, open an R window, load libraries above, and run a line similar to rmarkdown::render(input = ""prebuild_faf_multiyear.rmd", output_file = prebuild_faf_multiyear.html")
 7. Compress the resulting `prebuild_faf_multiyear.csv` file using the `xz` or similar compression utility. If `xz` is not used remember to update the `faf.flow.data` token described earlier to point to the correct filename (e.g., `prebuild_faf_multiyear.csv.7z`). 
 
 The output from this procedure will be stored in the same folder. This will document the process and allow the user to quickly determine which FAF version currently in use. 
