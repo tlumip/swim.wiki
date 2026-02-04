@@ -134,8 +134,14 @@ Updating to a more recent version of the FAF than included in the `swimctr` repo
 3. Copy the `tlumip/swimctr/data-raw/prebuild_faf_multiyear.rmd` script to the same folder, replacing the input filename with that of the downloaded file from step 2. 
 4. Update the file pointers in prebuild_faf_multiyear.rmd for 'data-raw/faf451_distances.csv' and 'data-raw/faf_through_equivalencies.csv'
 5. prebuild_faf_multiyear.rmd requires the following libraries to run; tidyverse, feather, knitr, kableExtra, pandoc, and rmarkdown.  Ensure these packages are properly installed (at the time of updating these instructions, these were all correctly installed and running in R4.5.2).
-6. Run prebuild_faf_multiyear.rmd, which generates `prebuild_faf_multiyear.csv`.  To run the markdown script in Rstudio for easiest process.  Running outside of Rstudio requires installing Pandoc which comes built into to Rstudio (to run in Rstudio, open the rmd file and click the "knit" button, after all packages have been correctly installed).
-7. Compress the resulting `prebuild_faf_multiyear.csv` file using the `xz` or similar compression utility. If `xz` is not used remember to update the `faf.flow.data` token described earlier to point to the correct filename (e.g., `prebuild_faf_multiyear.csv.7z`). 
+6. The R version being used to update to the latest FAF, needs swimctr installed.  To install a package from github, several steps are needed.
+    - install r-tools (separate from R or Rstudio)
+    - add the devtool library
+    - download local copy of swimctr
+    - attempt something similar to the following to establish the swimctr library locally
+    - install.packages("C://WORK//swimctr.zip",repos=NULL,type="source",lib="C:/Users/tdb205/AppData/Local/Programs/R/R-4.5.2/library")
+7. Run prebuild_faf_multiyear.rmd, which generates `prebuild_faf_multiyear.csv`.  To run the markdown script in Rstudio for easiest process.  Running outside of Rstudio requires installing Pandoc which comes built into to Rstudio (to run in Rstudio, open the rmd file and click the "knit" button, after all packages have been correctly installed).
+8. Compress the resulting `prebuild_faf_multiyear.csv` file using the `xz` or similar compression utility. If `xz` is not used remember to update the `faf.flow.data` token described earlier to point to the correct filename (e.g., `prebuild_faf_multiyear.csv.7z`). 
 
 The output from this procedure will be stored in the same folder. This will document the process and allow the user to quickly determine which FAF version currently in use. 
 
