@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2026 SWIM helped provide this information for; Salem.﻿
 
+#### Providing Segment Growth Trends for FVT-2025 (2026)
+   
+  - Purpose: Every year TPAU produces the [Future Volume Table (FVT)](https://www.oregon.gov/odot/Planning/Documents/Future-Highway-Volume-Table.xlsx). This has largely been based on historic count history. This request was to pull an additional piece of information to understanding potential growth on the State highway system in Oregon - using SWIM growth information as an additional piece of information along side historic count history.
+  - Analysis Approach: Link volumes were pulled for the entire system for base and future years (2025 and 2045). Linear growth rates were then calculated for each link from these two points. Then LRM and mile point linkages between the SWIM network and the state network were used to provide SWIM's growth trends for every state maintained link/segment.
+  - Outcome: Linear growth rates (calculated from 2025 to 2045) were pulled from SWIM and provided for all State Highways in Oregon. 
+
 #### Future Growth Rate Projections for Sample Highway Segments (2026)
 
   - Purpose: ODOT's RICS Unit (Roadway Inventory and Classification Services) is responsible for reporting current and future projected counts and VMT estimates. RICS utilizes travel demand models to better estimate (project) future volumes / VMTs.  For roadway segments not covered by a travel demand model, the methodology had room for improvement.  TPAU was asked to provide county and city VMT growth estimates that could be used to project future traffic volumes for areas not covered by local travel demand models. Note, TPAU provided this data in 2018, 2022, and 2024 as well.  This 2026 data pull was a refresh of that work.
