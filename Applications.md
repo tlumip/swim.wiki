@@ -12,6 +12,12 @@
   - Analysis Approach: SWIM growth trends were tabulated by area and aggregated to city and county totals (for model links, roadways outside of areas with local travel demand models).  These summarized VMT growth rates by county and city were provided to the RICS unit.
   - Outcome: The RICS unit gained another source of information to add to the methodology for projecting (growing) existing traffic volumes / VMT to future years for FHWA reporting.  Additionally, this work compared the trends to the previous work provided in 2018, 2022, and 2024 and found that across the SWIM improvements/updates the trends were stable.
 
+#### Statewide VMT Trends (2026)
+
+  - Purpose: ODOT was finalizing an update of VisionEval (VE) to a align with the latest data for 2025.  For historic years, real information exists, but in addition to calibrating VE to historic trends, there was also a hope to validate the forecast from VE.  The team opted to pull statewide VMT forecasts from SWIM and compare to VE to help validate both tools.
+  - Analysis Approach: Auto and truck VMT for Oregon roadways were pulled from SWIM and used to compare to VE.  
+  - Outcome: The comparison of the two model forecasts met the teams expectations, and the work to finalize VE 2025 continued.
+
 ## 2025
 
 #### Urban Model External Flow Information Provided (2025)
