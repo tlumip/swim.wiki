@@ -125,6 +125,9 @@ The output of the CT model is a single truck tour segment (trip) file (Trips_CTT
 | distance | The trip distance obtained from the PT skim matrix for internal trips and the FAF flow data for long-distance trips. Note that in the latter case the distance includes the portion of the trip to or from points beyond the halo. |
 | dataset | String denoting the dataset the trip was originally generated from (CT for internal trips, FAF for long-distance trips) |
 
+### CT Module Integration
+The CT module is integrated into SWIM through the [`run_ct.R`](https://github.com/tlumip/swim/blob/main/root/scenario/model/code/ct/run_ct.r) script. The end-to-end process is documented on the [**CT Module Workflow**](https://github.com/tlumip/swim/wiki/CT-Module-Workflow) wiki page.
+
 ### Updating FAF inputs to CT model
 
 Updating to a more recent version of the FAF than included in the `swimctr` repository and subsequent model validation was formerly a significant undertaking. The updating process has been automated in a single RMarkdown script to streamline the process. The only user actions required to update FAF Version 5.x releases are:
