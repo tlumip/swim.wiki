@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2026 SWIM helped provide this information for; Salem.﻿
 
+#### Providing Northern Marion County Growth Trends to Metro (2026)
+   
+  - Purpose: Portland Metro's MPO boundary recently expanded into Northern Marion County.  Because of this, the model boundary similarly expanded into Northern Marion County.  Portland Metro requested SWIM land use pattern data for the region to help with their land use forecasting and development for this small new section of their model.
+  - Analysis Approach: SWIM land use data was assembled for 26 SWIM zones in northern Marion County that fall within Metro's new model boundary.
+  - Outcome: The land use trends/results from SWIM in these 26 zones were used to help develop and support the land use development forecasts for this small new section of Metro's model. 
+
 #### Providing Segment Growth Trends for FVT-2025 (2026)
    
   - Purpose: Every year TPAU produces the [Future Volume Table (FVT)](https://www.oregon.gov/odot/Planning/Documents/Future-Highway-Volume-Table.xlsx). This has largely been based on historic count history. This request was to pull an additional piece of information to understanding potential growth on the State highway system in Oregon - using SWIM growth information as an additional piece of information along side historic count history.
