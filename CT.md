@@ -146,49 +146,46 @@ Updating to a more recent version of the FAF than included in the `swimctr` repo
 7. Run prebuild_faf_multiyear.rmd, which generates `prebuild_faf_multiyear.csv`.  To run the markdown script in Rstudio for easiest process.  Running outside of Rstudio requires installing Pandoc which comes built into to Rstudio (to run in Rstudio, open the rmd file and click the "knit" button, after all packages have been correctly installed).
 8. Compress the resulting `prebuild_faf_multiyear.csv` file using the `xz` or similar compression utility. If `xz` is not used remember to update the `faf.flow.data` token described earlier to point to the correct filename (e.g., `prebuild_faf_multiyear.csv.7z`). 
 
-#### Compressing a CSV to **.xz** Format on Windows (Command-Line)
+---
 
-Compressing large CSV files like **`prebuild_faf_multiyear.csv`** into a **.xz** format can significantly reduce their size, making them easier to store and transfer. The XZ format uses **LZMA2 compression**, known for high compression ratios.
+#### Compressing a CSV to GZIP (.gz) on Windows Command Line
 
-**Note:** Windows does not include a built-in tool to create a standalone `.xz` file directly (the built-in `tar` command always wraps it in a tar archive). Therefore, we use **7-Zip’s command-line** utility to produce a raw `.xz` file.
+The CT module supports compressed input files, including `.gz`, `.zip`, and `.xz`. While `.xz` offers higher compression, `.gz` is recommended here due to compatibility with the `swimctr` package and ease of use.
 
-##### Using 7-Zip Command-Line (PowerShell or CMD)
+> **Note:** The `7za.exe` utility is included in the `tlumip_dependencies` folder, so no additional software installation is required for this step.
 
-**Prerequisite:** Install **7-Zip** for Windows (from <https://www.7-zip.org/>). The standard installer adds a GUI and the `7z.exe` command-line tool (usually located at `C:\Program Files\7-Zip\7z.exe`). Optionally, add the 7-Zip folder to your system PATH for easier use.
+1. Open Command Prompt and navigate to the directory containing the `prebuild_faf_multiyear.csv` file.
 
-**Steps to compress `prebuild_faf_multiyear.csv` to `prebuild_faf_multiyear.csv.xz`:**
+2. Locate the path to `7za.exe` in `tlumip_dependencies` (for example, `C:\tlumip_dependencies\7za.exe`).
 
-1. **Open PowerShell (or Command Prompt):**
-   * For PowerShell: Press **Win + X** and choose **Windows PowerShell** (or **Terminal**, then open a PowerShell tab).
-   * For Command Prompt: Press **Win + R**, type `cmd`, and hit **Enter**.
+3. Run the following command:
 
-2. **Navigate to the CSV directory:**  
-   Use `cd` (in CMD) or `Set-Location` (in PowerShell) to go to the folder containing `prebuild_faf_multiyear.csv`. For example:
-   ```powershell
-   cd "C:\GitHub\swimctr"
+   ```bat
+   C:\tlumip_dependencies\7za.exe a -tgzip prebuild_faf_multiyear.csv.gz prebuild_faf_multiyear.csv
    ```
-   *(Always enclose paths in quotes if they contain spaces.)*
 
-3. **Run the 7-Zip compression command:**
-   ```powershell
-   & "C:\Program Files\7-Zip\7z.exe" a -txz "prebuild_faf_multiyear.csv.xz" "prebuild_faf_multiyear.csv"
+   This will create the file `prebuild_faf_multiyear.csv.gz`.
+
+4. Copy the `.gz` file to the `scenario/inputs/parameters` directory of the model setup.
+
+5. Update the parameter in `globalTemplate.properties` as follows:
+
+   ```properties
+   faf.flow.data = @ROOT.DIR@/@SCENARIO.NAME@/inputs/parameters/prebuild_faf_multiyear.csv.gz
    ```
-   **Explanation:**
-   * `& "C:\Program Files\7-Zip\7z.exe"` calls the 7-Zip executable.
-   * `a` tells 7-Zip to add files to an archive.
-   * `-txz` sets the output format to **XZ** (no archive, just compression).
-   * `"prebuild_faf_multiyear.csv.xz"` is the target compressed file name.
-   * `"prebuild_faf_multiyear.csv"` is the source CSV file to compress.  
-     After running this, a file **`prebuild_faf_multiyear.csv.xz`** will be created in the current directory.
 
-4. **Verify the .xz file (optional):**  
-   To test that the `.xz` file is valid and contains the CSV, you can decompress it (e.g., by double-clicking it in Explorer if 7-Zip is installed, or via command-line):
-   ```powershell
-   & "C:\Program Files\7-Zip\7z.exe" e "prebuild_faf_multiyear.csv.xz" -o"test_extract"
-   ```
-   This extracts the CSV to a folder `test_extract`. Check that the extracted `prebuild_faf_multiyear.csv` matches the original (file size or content).
+6. Run the model.
 
-Using these methods, you can effectively reduce the size of `prebuild_faf_multiyear.csv` (or any large CSV) by compressing it into .xz format on Windows, saving disk space and easing file sharing.
+---
+
+### Notes on Compression Formats
+
+Gzip compression is not as strong as xz, but it is still effective, faster, and more broadly compatible with tools and workflows used in SWIM/CT.
+
+| Format | Typical Output Size (100 MB file) | Size Reduction | Notes |
+| --- | --- | --- | --- |
+| GZIP | 15–30 MB | 70–90% | Fast compression, widely supported, good balance |
+| XZ | 8–18 MB | 80–95% | Smaller files, slower compression, higher CPU |
 
 The output from this procedure will be stored in the same folder. This will document the process and allow the user to quickly determine which FAF version currently in use. 
 
