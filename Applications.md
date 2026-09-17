@@ -6,11 +6,23 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2026 SWIM helped provide this information for; Salem.﻿
 
+#### Induced Demand Assessment for 2 Interstate Projects proposed in the PBOT TSP (2026)
+
+  - Purpose: The new TPR around capacity adding projects (830) are in effect.  PBOT's TSP involved 2 projects on ODOT interstate that fall under 830 rules and process.  Those two projects were therefore requested to be run through SWIM to assess any impacts to VMT and overall induced demand.
+  - Analysis Approach: SWIM was utilized to isolate each project and analyze the transportation and land use impacts over a 20 year planning horrizon.
+  - Outcome: VMT and Land use impacts of each of the two projects was reported back to the project.  At a high level, while on the interstate system, both of these projects were relatively small, impacting connection and slow down issues (due to steep climbing sections) and therefore each of the projects did not result in meaningful VMT and land use changes.
+
 #### Douglas, Josephine, Jackson County - Origin-Destination Pairs (2026)
 
   - Purpose: To help support Region 3's Transit Development Strategy for Josephine and Jackson Counties (adding Douglas too), SWIM was used to provide trip patterns.
   - Analysis Approach: SWIM was utilized to provide estimates of of existing travel demand and potential growth.
   - Outcome: Demand data (OD pairs) from SWIM was provided to help inform this Region 3 study.
+
+#### Rough Roads Ahead 3: Economic Implications of Deteriorating Highway Conditions (2026)
+
+  - Purpose: prepare high level strategic comparison between current ODOT forecast budget and three alternative budgets designed to preserve and maintain conditions of state highways, roads and bridges. 
+  - Analysis Approach: Use SWIM to estimate economic losses associated with deteriorating highways and bridges associated with different levels of investment.
+  - Outcome: Deteriorating highways and bridges place Oregon at a competitive disadvantage, with potential to lose of several hundred thousand jobs and hundreds of billions in gross state product.
 
 #### Providing Northern Marion County Growth Trends to Metro (2026)
    
@@ -36,6 +48,12 @@
   - Analysis Approach: Auto and truck VMT for Oregon roadways were pulled from SWIM and used to compare to VE.  
   - Outcome: The comparison of the two model forecasts met the teams expectations, and the work to finalize VE 2025 continued.
 
+#### Providing Freight Flow Analysis for the Oregon Freight Plan (2026)
+
+  - Purpose: The ODOT Freight Unit was updating the Oregon Freight Plan (OFP). The SWIM request was to help update multiple figures and analysis from the past OFP analysis (see work in 2022 and 2010 below). 
+  - Analytical Approach: The request was to use the latest SWIM data and trends to provide the same tables and figures that were in the past OFP.  The latest SWIM scenario was used and the previously provided information was provided using that latest SWIM run. 
+  - Outcome: Updates to the requested tables and figures were provided.
+
 ## 2025
 
 #### Urban Model External Flow Information Provided (2025)
@@ -43,12 +61,6 @@
   - Purpose: SWIM has been configured to provide local area models with flows in and out of those local area boundaries.  
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2025 SWIM helped provide this information for; Astoria, Bend, Coos Bay, Corvallis/Albany, LCOG, Metro, Salem.
-
-#### Providing Freight Flow Analysis for the Oregon Freight Plan (2025)
-
-  - Purpose: The ODOT Freight Unit was updating the Oregon Freight Plan (OFP). The SWIM request was to help update multiple figures and analysis from the past OFP analysis (see work in 2022 and 2010 below). 
-  - Analytical Approach: The request was to use the latest SWIM data and trends to provide the same tables and figures that were in the past OFP.  The latest SWIM scenario was used and the previously provided information was provided using that latest SWIM run. 
-  - Outcome: Updates to the requested tables and figures were provided.
 
 #### Providing Segment Growth Trends for FVT-2024 (2025)
    
