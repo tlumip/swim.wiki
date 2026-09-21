@@ -6,10 +6,22 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2026 SWIM helped provide this information for; Salem.﻿
 
+#### OR18 or OR233 Intersection Analysis (2026)
+
+  - Purpose: R2 is assessing potential projects along OR18 to improve operations and safety.  In trying to best anticipate the impacts of potential changes, R2 reached out for information from SWIM to better understand potential changes to traffic operations due to possible projects.
+  - Analysis Approach: 2 key pieces of information were requested from SWIM: 1) where traffic would be diverted if the Cruickshanke Road access to OR18 was closed, and 2) what the future growth rates were for the intersections in the immediate area of OR18 and OR223 were.  A quick select link and reassignment analysis was conducted for the closure analysis.  That closure analysis found that all Cruickshank traffic would reroute through OR18 / OR233, which was the anticipated outcome.  The reference scenario was also used to provide the requested growth rate information.
+  - Outcome: R2 was sent both the closure / reroute information, along with the growth rate data for the requested segments and intersections to use in their further processing and traffic analysis in the project area.
+
+#### SB I-5 Closure Traveler Impact Assessment (2026)
+
+  - Purpose: Leading into the planned 5-week closure of I-5 SB through Portland, ODOT wanted to assess the impacts to the traveling public.
+  - Analysis Approach: A SWIM select link analysis was conducted, where travelers on that section of I-5 were tagged, then the section was closed, and a before and after analysis was conducted to compare the open condition with the closed and report results/impacts.
+  - Outcome: A standard user costs analysis was provided along with some follow-up consultation on further inquires about the level of impacts.
+
 #### Induced Demand Assessment for 2 Interstate Projects proposed in the PBOT TSP (2026)
 
   - Purpose: The new TPR around capacity adding projects (830) are in effect.  PBOT's TSP involved 2 projects on ODOT interstate that fall under 830 rules and process.  Those two projects were therefore requested to be run through SWIM to assess any impacts to VMT and overall induced demand.
-  - Analysis Approach: SWIM was utilized to isolate each project and analyze the transportation and land use impacts over a 20 year planning horrizon.
+  - Analysis Approach: SWIM was utilized to isolate each project and analyze the transportation and land use impacts over a 20 year planning horizon.
   - Outcome: VMT and Land use impacts of each of the two projects was reported back to the project.  At a high level, while on the interstate system, both of these projects were relatively small, impacting connection and slow down issues (due to steep climbing sections) and therefore each of the projects did not result in meaningful VMT and land use changes.
 
 #### Douglas, Josephine, Jackson County - Origin-Destination Pairs (2026)
