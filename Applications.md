@@ -9,7 +9,7 @@
 #### OR18 or OR233 Intersection Analysis (2026)
 
   - Purpose: R2 is assessing potential projects along OR18 to improve operations and safety.  In trying to best anticipate the impacts of potential changes, R2 reached out for information from SWIM to better understand potential changes to traffic operations due to possible projects.
-  - Analysis Approach: 2 key pieces of information were requested from SWIM: 1) where traffic would be diverted if the Cruickshanke Road access to OR18 was closed, and 2) what the future growth rates were for the intersections in the immediate area of OR18 and OR223 were.  A quick select link and reassignment analysis was conducted for the closure analysis.  That closure analysis found that all Cruickshank traffic would reroute through OR18 / OR233, which was the anticipated outcome.  The reference scenario was also used to provide the requested growth rate information.
+  - Analysis Approach: 2 key pieces of information were requested from SWIM: 1) where traffic would be diverted if the Cruickshank Road access to OR18 was closed, and 2) what the future growth rates were for the intersections in the immediate area of OR18 and OR223 were.  A quick select link and reassignment analysis was conducted for the closure analysis.  That closure analysis found that all Cruickshank traffic would reroute through OR18 / OR233, which was the anticipated outcome.  The reference scenario was also used to provide the requested growth rate information.
   - Outcome: R2 was sent both the closure / reroute information, along with the growth rate data for the requested segments and intersections to use in their further processing and traffic analysis in the project area.
 
 #### SB I-5 Closure Traveler Impact Assessment (2026)
