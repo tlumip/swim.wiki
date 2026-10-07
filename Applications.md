@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2026 SWIM helped provide this information for; Salem.﻿
 
+#### Cascadia High-Speed Rail (2026)
+
+  - Purpose: In December 2024, WSDOT was award FRA dollars to conduct a Cascadia High-Speed Rail Plan.  As part of this work, the team is constructing a Mega-Region model for the Pacific NW.  As part of that construction, the team had reached out to ODOT to acquire a large amount of Oregon data to help in their planning and analysis.
+  - Analysis Approach: The HSR team provided ODOT with several dozen data elements that they were interested in.  These primarily were provided from SWIM's reference case scenario.
+  - Outcome: The requested data was provided to the team as available.
+
 #### OR18 or OR233 Intersection Analysis (2026)
 
   - Purpose: R2 is assessing potential projects along OR18 to improve operations and safety.  In trying to best anticipate the impacts of potential changes, R2 reached out for information from SWIM to better understand potential changes to traffic operations due to possible projects.
