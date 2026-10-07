@@ -8,7 +8,7 @@
 
 #### Cascadia High-Speed Rail (2026)
 
-  - Purpose: In December 2024, WSDOT was award FRA dollars to conduct a Cascadia High-Speed Rail Plan.  As part of this work, the team is constructing a Mega-Region model for the Pacific NW.  As part of that construction, the team had reached out to ODOT to acquire a large amount of Oregon data to help in their planning and analysis.
+  - Purpose: In December 2024, WSDOT was award FRA dollars to conduct a [Cascadia High-Speed Rail Plan](https://wsdot.wa.gov/construction-planning/search-studies/cascadia-high-speed-rail).  As part of this work, the team is constructing a Mega-Region model for the Pacific NW.  As part of that construction, the team had reached out to ODOT to acquire a large amount of Oregon data to help in their planning and analysis.
   - Analysis Approach: The HSR team provided ODOT with several dozen data elements that they were interested in.  These primarily were provided from SWIM's reference case scenario.
   - Outcome: The requested data was provided to the team as available.
 
