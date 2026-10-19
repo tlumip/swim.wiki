@@ -242,18 +242,7 @@ For each commodity and zone, AA evaluates exchange locations using terms that re
 
 Conceptually:
 
-$$
-CU_{c,z}
-=
-\text{logsum}_{k \in K}
-\left(
-\text{ExchangeSize}_{c,k}
-+
-\text{Price}_{c,k}
-+
-\text{TransportUtility}_{c,z,k}
-\right)
-$$
+$$CU_{c,z}=\text{logsum}_{k \in K}\left(\text{ExchangeSize}_{c,k}+\text{Price}_{c,k}+\text{TransportUtility}_{c,z,k}\right)$$
 
 **Where:**
 
@@ -273,17 +262,7 @@ Useful diagnostics include `CommodityZUtilities.csv`, `ExchangeResults.csv`, and
 
 For each activity-zone pair, AA evaluates technology or make-use alternatives. An option can differ in commodity inputs, outputs, labor, internal services, and floorspace requirements.
 
-$$
-U^{\mathrm{tech}}_{p,a,z}
-=
-\text{OptionConstant}_{p,a}
-+
-\text{OptionSizeContribution}_{p,a,z}
-+
-U^{\mathrm{sell}}_{p,a,z}
-+
-U^{\mathrm{buy}}_{p,a,z}
-$$
+$$U^{\mathrm{tech}}_{p,a,z}=\text{OptionConstant}_{p,a}+\text{OptionSizeContribution}_{p,a,z}+U^{\mathrm{sell}}_{p,a,z}+U^{\mathrm{buy}}_{p,a,z}$$
 
 **Where:**
 
@@ -304,15 +283,7 @@ AA combines the technology or production-consumption utility with size and locat
 
 For an activity using technology choice:
 
-$$
-U_{a,z}
-=
-U^{\mathrm{techlogsum}}_{a,z}
-+
-U^{\mathrm{size}}_{a,z}
-+
-U^{\mathrm{loc}}_{a,z}
-$$
+$$U_{a,z}=U^{\mathrm{techlogsum}}_{a,z}+U^{\mathrm{size}}_{a,z}+U^{\mathrm{loc}}_{a,z}$$
 
 **Where:**
 
@@ -325,17 +296,7 @@ $$
 
 The activity-level composite utility is the logsum over eligible zones:
 
-$$
-CU_a
-=
-\frac{1}{\lambda_a}
-\ln\left(
-\sum_{z \in Z_a}
-\exp\left(\lambda_a U_{a,z}\right)
-\right)
-+
-C_a
-$$
+$$CU_a=\frac{1}{\lambda_a}\ln\left(\sum_{z \in Z_a}\exp\left(\lambda_a U_{a,z}\right)\right)+C_a$$
 
 **Where:**
 
@@ -418,14 +379,7 @@ Size             = activity.getTotalAmount()
 
 The reviewed `LogitModel.getUtility(...)` implementation corresponds to:
 
-$$
-CU_a = \frac{1}{\lambda_a}
-       \ln\left(
-         \sum_{z \in Z_a}
-         \exp\left(\lambda_a U_{a,z}\right)
-       \right)
-       + C_a
-$$
+$$CU_a = \frac{1}{\lambda_a}       \ln\left(         \sum_{z \in Z_a}         \exp\left(\lambda_a U_{a,z}\right)       \right)       + C_a$$
 
 **Where:**
 
@@ -461,12 +415,7 @@ Utility magnitudes should therefore be interpreted principally for the same acti
 
 Chapter 6 expresses the allocation of the total activity amount across zones as:
 
-$$
-W_{a,z} = TW_a
-\frac{\exp\left(\lambda_{l,a} LU_{a,z}\right)}
-     {\sum_{z' \in Z_a}
-      \exp\left(\lambda_{l,a} LU_{a,z'}\right)}
-$$
+$$W_{a,z} = TW_a\frac{\exp\left(\lambda_{l,a} LU_{a,z}\right)}     {\sum_{z' \in Z_a}      \exp\left(\lambda_{l,a} LU_{a,z'}\right)}$$
 
 **Where:**
 
@@ -485,12 +434,7 @@ In the implementation, `AggregateActivity.totalAmount` supplies the total alloca
 
 For the `AggregateDistribution` path, the reviewed code supports:
 
-$$
-U_{a,z} = U^{prod}_{a,z}
-        + U^{cons}_{a,z}
-        + U^{loc}_{a,z}
-        + U^{size}_{a,z}
-$$
+$$U_{a,z} = U^{prod}_{a,z}        + U^{cons}_{a,z}        + U^{loc}_{a,z}        + U^{size}_{a,z}$$
 
 **Where:**
 
@@ -503,12 +447,7 @@ $$
 
 with the size contribution:
 
-$$
-U^{size}_{a,z} =
-\frac{1}{\lambda_{upper}}
-\beta_{size,a}
-\ln\left(AllocationSizeTerm_{a,z}\right)
-$$
+$$U^{size}_{a,z} =\frac{1}{\lambda_{upper}}\beta_{size,a}\ln\left(AllocationSizeTerm_{a,z}\right)$$
 
 **Where:**
 
@@ -526,11 +465,7 @@ The logarithm requires a valid positive allocation size term for an available al
 
 For `ActivityInLocationWithLogitTechnologyChoice`, the reviewed code supports:
 
-$$
-U_{a,z} = U^{techlogsum}_{a,z}
-        + U^{loc}_{a,z}
-        + U^{size}_{a,z}
-$$
+$$U_{a,z} = U^{techlogsum}_{a,z}        + U^{loc}_{a,z}        + U^{size}_{a,z}$$
 
 **Where:**
 
@@ -557,14 +492,7 @@ commodity exchange utilities
 
 Chapter 6 defines the technology-choice composite utility as:
 
-$$
-CUTech_{a,z} =
-\frac{1}{\lambda_{p,a}}
-\ln\left(
-  \sum_{p \in P_a}
-  \exp\left(\lambda_{p,a} UTech_{p,a,z}\right)
-\right)
-$$
+$$CUTech_{a,z} =\frac{1}{\lambda_{p,a}}\ln\left(  \sum_{p \in P_a}  \exp\left(\lambda_{p,a} UTech_{p,a,z}\right)\right)$$
 
 **Where:**
 
@@ -577,13 +505,7 @@ $$
 
 The Chapter 6 option-utility specification is:
 
-$$
-UTech_{p,a,z} =
-\frac{1}{\lambda_{p,a}}
-\ln\left(OpWeight_{p,a} \cdot ftsize_{p,a,z}\right)
-+ UProd_{p,a,z}
-+ UCons_{p,a,z}
-$$
+$$UTech_{p,a,z} =\frac{1}{\lambda_{p,a}}\ln\left(OpWeight_{p,a} \cdot ftsize_{p,a,z}\right)+ UProd_{p,a,z}+ UCons_{p,a,z}$$
 
 **Where:**
 
@@ -608,17 +530,7 @@ The sign processing occurs through the make-use amount: negative commodity amoun
 
 Chapter 6 gives the fuller conceptual activity-location equation:
 
-$$
-LU_{a,z} =
-\alpha_{size,a}
-\frac{1}{\lambda_{l,a}}
-\ln\left(Size_{a,z}\right)
-+ \alpha_{inert,a}
-\ln\left(PrevW_{a,z} + InertCons_a\right)
-+ Constant_{a,z}
-+ \sum_{v \in V}\alpha_{a,v}X_{v,z}
-+ \alpha_{tech,a}CUTech_{a,z}
-$$
+$$LU_{a,z} =\alpha_{size,a}\frac{1}{\lambda_{l,a}}\ln\left(Size_{a,z}\right)+ \alpha_{inert,a}\ln\left(PrevW_{a,z} + InertCons_a\right)+ Constant_{a,z}+ \sum_{v \in V}\alpha_{a,v}X_{v,z}+ \alpha_{tech,a}CUTech_{a,z}$$
 
 **Where:**
 
@@ -653,14 +565,7 @@ The prior-share inertia term and additional zonal attributes do not appear as se
 
 Chapter 6 defines selling exchange utility as:
 
-$$
-SU_{c,z,k} =
-\delta^{s}_{size,c}
-\frac{1}{\lambda^{s}_c}
-\ln\left(XsSize_{c,k}\right)
-+ \delta^{s}_{price,c} Price_{c,k}
-+ \delta^{s}_{tran,c} Tran_{c,z,k}
-$$
+$$SU_{c,z,k} =\delta^{s}_{size,c}\frac{1}{\lambda^{s}_c}\ln\left(XsSize_{c,k}\right)+ \delta^{s}_{price,c} Price_{c,k}+ \delta^{s}_{tran,c} Tran_{c,z,k}$$
 
 **Where:**
 
@@ -676,14 +581,7 @@ $$
 
 and buying exchange utility as:
 
-$$
-BU_{c,z,k} =
-\delta^{b}_{size,c}
-\frac{1}{\lambda^{b}_c}
-\ln\left(XbSize_{c,k}\right)
-+ \delta^{b}_{price,c} Price_{c,k}
-+ \delta^{b}_{tran,c} Tran_{c,k,z}
-$$
+$$BU_{c,z,k} =\delta^{b}_{size,c}\frac{1}{\lambda^{b}_c}\ln\left(XbSize_{c,k}\right)+ \delta^{b}_{price,c} Price_{c,k}+ \delta^{b}_{tran,c} Tran_{c,k,z}$$
 
 **Where:**
 
@@ -699,14 +597,7 @@ $$
 
 The associated commodity composite utilities are:
 
-$$
-CUSell_{c,z} =
-\frac{1}{\lambda^{s}_c}
-\ln\left(
-  \sum_{k \in K}
-  \exp\left(\lambda^{s}_c SU_{c,z,k}\right)
-\right)
-$$
+$$CUSell_{c,z} =\frac{1}{\lambda^{s}_c}\ln\left(  \sum_{k \in K}  \exp\left(\lambda^{s}_c SU_{c,z,k}\right)\right)$$
 
 **Where:**
 
@@ -716,14 +607,7 @@ $$
 - $SU_{c,z,k}$ = selling utility associated with exchange $k$.
 - $\lambda^{s}_c$ = selling-side exchange-choice dispersion for commodity $c$.
 
-$$
-CUBuy_{c,z} =
-\frac{1}{\lambda^{b}_c}
-\ln\left(
-  \sum_{k \in K}
-  \exp\left(\lambda^{b}_c BU_{c,z,k}\right)
-\right)
-$$
+$$CUBuy_{c,z} =\frac{1}{\lambda^{b}_c}\ln\left(  \sum_{k \in K}  \exp\left(\lambda^{b}_c BU_{c,z,k}\right)\right)$$
 
 **Where:**
 
@@ -783,11 +667,7 @@ For a selected activity:
 3. Exclude alternatives represented as unavailable, such as rows with `LocationUtility = -Infinity` and zero quantity.
 4. Compute a numerically stable logsum:
 
-$$
-m_a
-=
-\max_{z \in Z_a}\left(U_{a,z}\right)
-$$
+$$m_a=\max_{z \in Z_a}\left(U_{a,z}\right)$$
 
 **Where:**
 
@@ -798,21 +678,7 @@ $$
 - $U_{a,z}$ = utility of activity $a$ in zone $z$.
 - $\max$ = maximum operator used to identify the largest zone utility for numerical stabilization.
 
-$$
-CU_a
-=
-m_a
-+
-\frac{1}{\lambda_a}
-\ln\left(
-\sum_{z \in Z_a}
-\exp\left[
-\lambda_a\left(U_{a,z}-m_a\right)
-\right]
-\right)
-+
-C_a
-$$
+$$CU_a=m_a+\frac{1}{\lambda_a}\ln\left(\sum_{z \in Z_a}\exp\left[\lambda_a\left(U_{a,z}-m_a\right)\right]\right)+C_a$$
 
 **Where:**
 
@@ -844,16 +710,7 @@ This decomposition is useful when a model user needs to determine why an AA acti
 
 At the activity level:
 
-$$
-\text{getUtility}_a
-=
-\frac{1}{\lambda_a}
-\ln\left(
-\sum_{z \in Z_a}
-\exp\left(\lambda_a U_{a,z}\right)
-\right)
-+ C_a
-$$
+$$\text{getUtility}_a=\frac{1}{\lambda_a}\ln\left(\sum_{z \in Z_a}\exp\left(\lambda_a U_{a,z}\right)\right)+ C_a$$
 
 **Where:**
 
@@ -870,17 +727,7 @@ The diagnostic task is therefore to identify which zone utilities changed, which
 
 For `AggregateDistribution`:
 
-$$
-U_{a,z}
-=
-U^{\mathrm{prod}}_{a,z}
-+
-U^{\mathrm{cons}}_{a,z}
-+
-U^{\mathrm{loc}}_{a,z}
-+
-U^{\mathrm{size}}_{a,z}
-$$
+$$U_{a,z}=U^{\mathrm{prod}}_{a,z}+U^{\mathrm{cons}}_{a,z}+U^{\mathrm{loc}}_{a,z}+U^{\mathrm{size}}_{a,z}$$
 
 **Where:**
 
@@ -893,12 +740,7 @@ $$
 
 The size contribution is:
 
-$$
-U^{\mathrm{size}}_{a,z}
-=
-\frac{\beta_{\mathrm{size},a}}{\lambda_{\mathrm{upper}}}
-\ln\left(\text{AllocationSizeTerm}_{a,z}\right)
-$$
+$$U^{\mathrm{size}}_{a,z}=\frac{\beta_{\mathrm{size},a}}{\lambda_{\mathrm{upper}}}\ln\left(\text{AllocationSizeTerm}_{a,z}\right)$$
 
 **Where:**
 
@@ -919,15 +761,7 @@ $$
 
 For `ActivityInLocationWithLogitTechnologyChoice`:
 
-$$
-U_{a,z}
-=
-U^{\mathrm{techlogsum}}_{a,z}
-+
-U^{\mathrm{loc}}_{a,z}
-+
-U^{\mathrm{size}}_{a,z}
-$$
+$$U_{a,z}=U^{\mathrm{techlogsum}}_{a,z}+U^{\mathrm{loc}}_{a,z}+U^{\mathrm{size}}_{a,z}$$
 
 **Where:**
 
@@ -949,17 +783,7 @@ $$
 
 Each technology option is built from an option constant, a size contribution, and weighted buying and selling commodity utilities:
 
-$$
-U^{\mathrm{tech}}_{p,a,z}
-\approx
-\text{Constant}_{p,a}
-+
-\text{SizeContribution}_{p,a,z}
-+
-U^{\mathrm{prod}}_{p,a,z}
-+
-U^{\mathrm{cons}}_{p,a,z}
-$$
+$$U^{\mathrm{tech}}_{p,a,z}\approx\text{Constant}_{p,a}+\text{SizeContribution}_{p,a,z}+U^{\mathrm{prod}}_{p,a,z}+U^{\mathrm{cons}}_{p,a,z}$$
 
 **Where:**
 
@@ -973,18 +797,7 @@ $$
 
 The technology-choice model then calculates:
 
-$$
-U^{\mathrm{techlogsum}}_{a,z}
-=
-\frac{1}{\lambda_{\mathrm{tech},a}}
-\ln\left(
-\sum_{p \in P_a}
-\exp\left(
-\lambda_{\mathrm{tech},a}
-U^{\mathrm{tech}}_{p,a,z}
-\right)
-\right)
-$$
+$$U^{\mathrm{techlogsum}}_{a,z}=\frac{1}{\lambda_{\mathrm{tech},a}}\ln\left(\sum_{p \in P_a}\exp\left(\lambda_{\mathrm{tech},a}U^{\mathrm{tech}}_{p,a,z}\right)\right)$$
 
 **Where:**
 
