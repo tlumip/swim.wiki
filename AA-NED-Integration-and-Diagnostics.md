@@ -245,13 +245,13 @@ Conceptually:
 $$
 CU_{c,z}
 =
-\operatorname{logsum}_{k \in K}
+\text{logsum}_{k \in K}
 \left(
-\operatorname{ExchangeSize}_{c,k}
+\text{ExchangeSize}_{c,k}
 +
-\operatorname{Price}_{c,k}
+\text{Price}_{c,k}
 +
-\operatorname{TransportUtility}_{c,z,k}
+\text{TransportUtility}_{c,z,k}
 \right)
 $$
 
@@ -262,10 +262,10 @@ $$
 - $z$ = production or consumption zone for which commodity accessibility is evaluated.
 - $k$ = candidate exchange location.
 - $K$ = set of eligible exchange locations.
-- $\operatorname{ExchangeSize}_{c,k}$ = size or attractiveness term for commodity $c$ at exchange $k$.
-- $\operatorname{Price}_{c,k}$ = price of commodity $c$ at exchange $k$.
-- $\operatorname{TransportUtility}_{c,z,k}$ = transport utility or disutility between zone $z$ and exchange $k$ for commodity $c$.
-- $\operatorname{logsum}_{k \in K}(\cdot)$ = composite utility taken over the eligible exchange alternatives.
+- $\text{ExchangeSize}_{c,k}$ = size or attractiveness term for commodity $c$ at exchange $k$.
+- $\text{Price}_{c,k}$ = price of commodity $c$ at exchange $k$.
+- $\text{TransportUtility}_{c,z,k}$ = transport utility or disutility between zone $z$ and exchange $k$ for commodity $c$.
+- $\text{logsum}_{k \in K}(\cdot)$ = composite utility taken over the eligible exchange alternatives.
 
 Useful diagnostics include `CommodityZUtilities.csv`, `ExchangeResults.csv`, and buying/selling flow matrices.
 
@@ -276,9 +276,9 @@ For each activity-zone pair, AA evaluates technology or make-use alternatives. A
 $$
 U^{\mathrm{tech}}_{p,a,z}
 =
-\operatorname{OptionConstant}_{p,a}
+\text{OptionConstant}_{p,a}
 +
-\operatorname{OptionSizeContribution}_{p,a,z}
+\text{OptionSizeContribution}_{p,a,z}
 +
 U^{\mathrm{sell}}_{p,a,z}
 +
@@ -291,8 +291,8 @@ $$
 - $p$ = technology option or make-use recipe.
 - $a$ = activity.
 - $z$ = zone in which the technology option is evaluated.
-- $\operatorname{OptionConstant}_{p,a}$ = option-specific constant or prior-weight contribution.
-- $\operatorname{OptionSizeContribution}_{p,a,z}$ = option-specific size or floorspace contribution in zone $z$.
+- $\text{OptionConstant}_{p,a}$ = option-specific constant or prior-weight contribution.
+- $\text{OptionSizeContribution}_{p,a,z}$ = option-specific size or floorspace contribution in zone $z$.
 - $U^{\mathrm{sell}}_{p,a,z}$ = utility contribution from commodities produced or sold by the option.
 - $U^{\mathrm{buy}}_{p,a,z}$ = utility contribution from commodities consumed or bought by the option.
 
@@ -516,7 +516,7 @@ $$
 - $a$ = activity; $z$ = candidate zone.
 - $\lambda_{\mathrm{upper}}$ = higher-level dispersion parameter passed to the zone alternative; in the outer location model this is the activity location dispersion.
 - $\beta_{\mathrm{size},a}$ = `SizeTermCoefficient` for activity $a$.
-- $\operatorname{AllocationSizeTerm}_{a,z}$ = allocation size term for activity $a$ in zone $z$, which must be positive when its logarithm is evaluated.
+- $\text{AllocationSizeTerm}_{a,z}$ = allocation size term for activity $a$ in zone $z$, which must be positive when its logarithm is evaluated.
 
 For the outer activity location model, that higher-level argument is the activity's location dispersion parameter because `LogitModel` evaluates each alternative with `alternative.getUtility(this.dispersionParameter)`.
 
@@ -845,7 +845,7 @@ This decomposition is useful when a model user needs to determine why an AA acti
 At the activity level:
 
 $$
-\operatorname{getUtility}_a
+\text{getUtility}_a
 =
 \frac{1}{\lambda_a}
 \ln\left(
@@ -857,7 +857,7 @@ $$
 
 **Where:**
 
-- $\operatorname{getUtility}_a$ = value returned by `AggregateActivity.getUtility()` for activity $a$.
+- $\text{getUtility}_a$ = value returned by `AggregateActivity.getUtility()` for activity $a$.
 - $a$ = activity.
 - $z$ = candidate zone; $Z_a$ = set of eligible zones for activity $a$.
 - $U_{a,z}$ = utility returned by the zone-alternative object.
@@ -897,7 +897,7 @@ $$
 U^{\mathrm{size}}_{a,z}
 =
 \frac{\beta_{\mathrm{size},a}}{\lambda_{\mathrm{upper}}}
-\ln\left(\operatorname{AllocationSizeTerm}_{a,z}\right)
+\ln\left(\text{AllocationSizeTerm}_{a,z}\right)
 $$
 
 **Where:**
@@ -905,7 +905,7 @@ $$
 - $U^{\mathrm{size}}_{a,z}$ = size utility for activity $a$ in zone $z$.
 - $\beta_{\mathrm{size},a}$ = activity-specific `SizeTermCoefficient`.
 - $\lambda_{\mathrm{upper}}$ = higher-level dispersion passed into the zone-utility calculation.
-- $\operatorname{AllocationSizeTerm}_{a,z}$ = positive allocation size term for the activity-zone alternative.
+- $\text{AllocationSizeTerm}_{a,z}$ = positive allocation size term for the activity-zone alternative.
 - $a$ = activity; $z$ = candidate zone.
 
 | Term | Runtime meaning | Primary diagnostic location |
@@ -952,9 +952,9 @@ Each technology option is built from an option constant, a size contribution, an
 $$
 U^{\mathrm{tech}}_{p,a,z}
 \approx
-\operatorname{Constant}_{p,a}
+\text{Constant}_{p,a}
 +
-\operatorname{SizeContribution}_{p,a,z}
+\text{SizeContribution}_{p,a,z}
 +
 U^{\mathrm{prod}}_{p,a,z}
 +
@@ -965,8 +965,8 @@ $$
 
 - $U^{\mathrm{tech}}_{p,a,z}$ = approximate utility of technology option $p$ for activity $a$ in zone $z$.
 - $p$ = technology option; $a$ = activity; $z$ = zone.
-- $\operatorname{Constant}_{p,a}$ = option-specific constant or prior-weight term.
-- $\operatorname{SizeContribution}_{p,a,z}$ = option-specific size contribution.
+- $\text{Constant}_{p,a}$ = option-specific constant or prior-weight term.
+- $\text{SizeContribution}_{p,a,z}$ = option-specific size contribution.
 - $U^{\mathrm{prod}}_{p,a,z}$ = selling or production utility contribution.
 - $U^{\mathrm{cons}}_{p,a,z}$ = buying or consumption utility contribution.
 - $\approx$ indicates a diagnostic schematic rather than the literal full runtime statement.
