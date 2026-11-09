@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2026 SWIM helped provide this information for; Salem, Metro (PDX external trends), Astoria.﻿
 
+#### County Level VMT projections (2026)﻿
+
+  - Purpose: DEQ needed to update their emission rates for the state.  To support that work, ODOT provided the project with VMT estimates using both published HPMS data along with trends from SWIM.
+  - Analysis Approach:  The approach was to use reported 2025 VMT data at the State level.  For the State system (state maintained roadways), published traffic flow data was used as the VMT by county by class.  Of the state roadway system, county level aggregations VMT by class were used and then grown up to 100% of off state system VMT using the SWIM off state trends for the system.  (ODOT's off state system VMT is only on sample sections of roadway, not the VMT for the entire system, like we have for the stated owned/maintained system).  This analysis approach follows on the approach taken in the [2024 Request](https://github.com/tlumip/tlumip/wiki/Applications#county-level-vmt-projections-2024).
+  - Outcome: Using a mix of published VMT and SWIM 2025 trends, a table of VMT by county and the 13 vehicle classes was delivered to DEQ.
+
 #### Cascadia High-Speed Rail (2026)
 
   - Purpose: In December 2024, WSDOT was awarded FRA dollars to conduct a [Cascadia High-Speed Rail Plan](https://wsdot.wa.gov/construction-planning/search-studies/cascadia-high-speed-rail).  As part of this work, the team is constructing a Mega-Region model for the Pacific NW.  As part of that construction, the team had reached out to ODOT to acquire a large amount of Oregon data to help in their planning and analysis.
