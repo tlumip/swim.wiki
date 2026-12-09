@@ -10,7 +10,7 @@
 
   - Purpose: DEQ needed to update their emission rates for the state.  To support that work, ODOT provided the project with VMT estimates using both published HPMS data along with trends from SWIM.
   - Analysis Approach:  The approach was to use reported 2025 VMT data at the State level.  For the State system (state maintained roadways), published traffic flow data was used as the VMT by county by class.  Of the state roadway system, county level aggregations VMT by class were used and then grown up to 100% of off state system VMT using the SWIM off state trends for the system.  (ODOT's off state system VMT is only on sample sections of roadway, not the VMT for the entire system, like we have for the stated owned/maintained system).  This analysis approach follows on the approach taken in the [2024 Request](https://github.com/tlumip/tlumip/wiki/Applications#county-level-vmt-projections-2024).
-  - Outcome: Using a mix of published VMT and SWIM 2025 trends, a table of VMT by county and the 13 vehicle classes was delivered to DEQ.
+  - Outcome: Using a mix of published VMT and SWIM 2025 trends, a table of VMT by county and the 13 vehicle classes was delivered to DEQ.  As a follow-up DEQ requested the same product for 2032 VMT estimates.  A similar product was forecasted to 2032 using SWIM data and provided.
 
 #### Cascadia High-Speed Rail (2026)
 
