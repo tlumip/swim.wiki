@@ -6,6 +6,12 @@
   - Analysis Approach: The trip tables (vehicle flows) from SWIM are cut down to a subset of just the trips interacting with a give sub area.  Additionally, SWIM growth trends at the urban model area external stations can be used to improve external volume assumptions for future years and under large network scenarios (bypasses, freeway expansion).
   - Outcome: In 2026 SWIM helped provide this information for; Salem, Metro (PDX external trends), Astoria.﻿
 
+#### Chemult to Klamath Falls Safety Study (2026)
+
+  - Purpose: ODOT R4 requested TPAU's support in analyzing traffic issues / conditions along US97 (Hwy 004) between the towns of Chemult and Klamath Falls.  SWIM data was requested for an understanding for how the volumes on US97 might be expected to grow/increase into the future, which was needed to properly plan and design the corridor.
+  - Analysis Approach: The reference SWIM scenario existing and future year volumes were used to develop linear annual growth estimates for the requested sections of US97 (MP 204-270).  
+  - Outcome: The linear annual growth rates for US 97 calculated from SWIM were provided.   
+
 #### County Level VMT projections (2026)﻿
 
   - Purpose: DEQ needed to update their emission rates for the state.  To support that work, ODOT provided the project with VMT estimates using both published HPMS data along with trends from SWIM.
