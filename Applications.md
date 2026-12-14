@@ -10,7 +10,7 @@
 
   - Purpose: ODOT R4 requested TPAU's support in analyzing traffic issues / conditions along US97 (Hwy 004) between the towns of Chemult and Klamath Falls.  SWIM data was requested for an understanding for how the volumes on US97 might be expected to grow/increase into the future, which was needed to properly plan and design the corridor.
   - Analysis Approach: The reference SWIM scenario existing and future year volumes were used to develop linear annual growth estimates for the requested sections of US97 (MP 204-270).  
-  - Outcome: The linear annual growth rates for US 97 calculated from SWIM were provided.   
+  - Outcome: The linear annual growth rates for US97 calculated from SWIM were provided.   
 
 #### County Level VMT projections (2026)﻿
 
